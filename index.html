@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="CodeQuest is a programming quiz experience for Chinmaya Vidyalaya Tarapur."
+    />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; base-uri 'none'; object-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; frame-ancestors 'none'; form-action 'none';"
+    />
+    <meta name="theme-color" content="#17213d" />
+    <title>CodeQuest | Chinmaya Vidyalaya Tarapur</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page-glow glow-one"></div>
+    <div class="page-glow glow-two"></div>
+
+    <main class="app-shell">
+      <header class="site-header">
+        <a class="brand" href="#home" aria-label="CodeQuest home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 44 44" fill="none">
+              <path d="M22 3.5 38.5 13v18L22 40.5 5.5 31V13L22 3.5Z" stroke="currentColor" stroke-width="2.4" />
+              <path d="m18.7 16.6-5.2 5.4 5.2 5.4M25.3 16.6l5.2 5.4-5.2 5.4M23.5 13.8 20.7 30" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
+          <span>
+            <strong>CODEQUEST</strong>
+            <small>CHINMAYA VIDYALAYA, TARAPUR</small>
+          </span>
+        </a>
+        <div class="header-actions">
+          <button id="sound-toggle" class="utility-button" type="button" aria-pressed="true" aria-label="Turn sound off" title="Sound on">
+            <svg class="sound-on-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 10v4h4l5 4V6L8 10H4Z" fill="currentColor" />
+              <path d="M16 9.5a4 4 0 0 1 0 5M18.7 7a7.5 7.5 0 0 1 0 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+            </svg>
+            <svg class="sound-off-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 10v4h4l5 4V6L8 10H4Z" fill="currentColor" />
+              <path d="m16 10 5 5m0-5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+            </svg>
+            <span>Sound</span>
+          </button>
+          <button id="theme-toggle" class="utility-button" type="button" aria-pressed="false" aria-label="Switch to dark mode" title="Light mode">
+            <svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8" /><path d="M12 2v2.2M12 19.8V22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2 12h2.2M19.8 12H22M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></svg>
+            <svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 15.1A8.5 8.5 0 0 1 8.9 3.6 8.5 8.5 0 1 0 20.4 15.1Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" /></svg>
+            <span>Theme</span>
+          </button>
+          <button id="install-button" class="utility-button install-button" type="button" hidden>
+            <span aria-hidden="true">↓</span><span>Install</span>
+          </button>
+          <div class="header-status"><span></span> Ready to learn</div>
+        </div>
+      </header>
+
+      <section id="home" class="screen welcome-screen active" aria-labelledby="welcome-title">
+        <div class="hero-copy">
+          <p class="eyebrow">Programming club · 2026</p>
+          <h1 id="welcome-title">Think. Build.<br /><em>Level up.</em></h1>
+          <p class="hero-text">
+            A friendly programming challenge made for curious minds at Chinmaya Vidyalaya Tarapur.
+          </p>
+
+          <div class="challenge-facts" aria-label="Quiz facts">
+            <div><strong>10</strong><span>Questions</span></div>
+            <div><strong>45s</strong><span>Per question</span></div>
+            <div><strong>3</strong><span>Levels</span></div>
+          </div>
+        </div>
+
+        <div class="level-panel">
+          <div class="panel-heading">
+            <span class="number-chip">01</span>
+            <div>
+              <p class="eyebrow">Choose your path</p>
+              <h2>Pick a challenge level</h2>
+            </div>
+          </div>
+
+          <div id="level-options" class="level-options" role="radiogroup" aria-label="Quiz difficulty">
+            <button class="level-option selected" type="button" data-level="foundation" role="radio" aria-checked="true">
+              <span class="level-icon">◌</span>
+              <span><strong>Foundation</strong><small>Core concepts &amp; logic</small></span>
+              <span class="level-points">+10</span>
+            </button>
+            <button class="level-option" type="button" data-level="explorer" role="radio" aria-checked="false">
+              <span class="level-icon">◇</span>
+              <span><strong>Explorer</strong><small>Patterns &amp; problem solving</small></span>
+              <span class="level-points">+15</span>
+            </button>
+            <button class="level-option" type="button" data-level="challenger" role="radio" aria-checked="false">
+              <span class="level-icon">✦</span>
+              <span><strong>Challenger</strong><small>Stretch your thinking</small></span>
+              <span class="level-points">+20</span>
+            </button>
+          </div>
+
+          <button id="start-quiz" class="primary-button" type="button">
+            Start the challenge
+            <span aria-hidden="true">→</span>
+          </button>
+          <button id="resume-quiz" class="resume-button" type="button" hidden>
+            <span>Resume saved challenge</span><strong id="resume-detail"></strong>
+          </button>
+          <p class="panel-note">No sign-up. Just curiosity.</p>
+        </div>
+      </section>
+
+      <section id="quiz" class="screen quiz-screen" aria-live="polite" aria-labelledby="question-title">
+        <div class="quiz-topline">
+          <div class="quiz-meta"><span id="question-number">Question 01</span><span class="meta-divider"></span><span id="question-topic">JavaScript basics</span></div>
+          <div class="timer" aria-label="Time remaining"><span class="timer-dot"></span><strong id="timer-value">00:45</strong></div>
+        </div>
+
+        <div class="progress-track" aria-label="Quiz progress"><span id="progress-fill"></span></div>
+
+        <article class="question-card">
+          <div class="question-label"><span class="question-symbol">?</span><span>Quick check</span></div>
+          <h2 id="question-title">Loading question…</h2>
+          <pre id="code-snippet" class="code-snippet"><code></code></pre>
+          <div id="answer-options" class="answer-options"></div>
+          <div id="feedback" class="feedback" aria-live="assertive"></div>
+          <div class="question-footer">
+            <p id="question-hint">Choose the answer that best fits.</p>
+            <button id="next-question" class="primary-button next-button" type="button" disabled>
+              Next question <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </article>
+      </section>
+
+      <section id="results" class="screen results-screen" aria-labelledby="results-title">
+        <div class="result-orbit orbit-one"></div><div class="result-orbit orbit-two"></div>
+        <p id="result-kicker" class="eyebrow">Challenge complete</p>
+        <div class="result-badge" aria-hidden="true"><span>✦</span></div>
+        <h1 id="results-title">A brilliant<br /><em>run!</em></h1>
+        <p id="result-message" class="result-message"></p>
+        <div class="score-card">
+          <div><span>Score</span><strong id="score-value">0</strong></div>
+          <div><span>Correct</span><strong id="correct-value">0/10</strong></div>
+          <div><span>Best streak</span><strong id="streak-value">0</strong></div>
+        </div>
+        <section id="achievement-summary" class="achievement-summary" aria-live="polite" hidden>
+          <p class="achievement-title">New achievement unlocked</p>
+          <div id="achievement-list" class="achievement-list"></div>
+        </section>
+        <button id="play-again" class="primary-button" type="button">Play again <span aria-hidden="true">↻</span></button>
+      </section>
+    </main>
+
+    <aside class="controller-guide" aria-label="Keyboard controls">
+      <button id="help-toggle" class="help-toggle" type="button" aria-expanded="false" aria-controls="help-panel">
+        <span class="help-icon" aria-hidden="true">⌨</span>
+        <span>Controls</span><kbd>H</kbd>
+      </button>
+      <section id="help-panel" class="help-panel" hidden>
+        <div class="help-heading"><span>Keyboard controls</span><button id="help-close" type="button" aria-label="Close controls">×</button></div>
+        <div class="control-row"><span><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd><kbd>4</kbd></span><small>Choose answer</small></div>
+        <div class="control-row"><span><kbd>N</kbd><kbd>→</kbd></span><small>Next question</small></div>
+        <div class="control-row"><span><kbd>R</kbd></span><small>Restart on results</small></div>
+        <div class="control-row"><span><kbd>M</kbd></span><small>Sound on/off</small></div>
+        <div class="control-row"><span><kbd>D</kbd></span><small>Dark mode</small></div>
+        <div class="control-row"><span><kbd>Esc</kbd></span><small>Close this guide</small></div>
+      </section>
+    </aside>
+
+    <footer>CODEQUEST · LEARN BY DOING</footer>
+    <script src="app.js"></script>
+  </body>
+</html>

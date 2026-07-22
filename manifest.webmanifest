@@ -1,0 +1,17 @@
+{
+  "name": "CodeQuest — Chinmaya Vidyalaya Tarapur",
+  "short_name": "CodeQuest",
+  "description": "A programming quiz for curious minds at Chinmaya Vidyalaya Tarapur.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f7f4ed",
+  "theme_color": "#17213d",
+  "icons": [
+    {
+      "src": "assets/codequest-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
