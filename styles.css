@@ -94,6 +94,14 @@ body.dark-mode .number-chip, body.dark-mode .level-icon, body.dark-mode .questio
   color: #ffd6a0;
   background: rgba(245, 164, 69, .18);
 }
+body.dark-mode .primary-button {
+  background: var(--white);
+  color: var(--ink);
+}
+body.dark-mode .help-toggle {
+  background: var(--white);
+  color: var(--ink);
+}
 .panel-heading { display: flex; align-items: center; gap: 14px; margin-bottom: 26px; }
 .number-chip { display: grid; flex: 0 0 auto; width: 35px; height: 35px; place-items: center; border-radius: 50%; color: var(--deep-saffron); background: #fff1df; font-family: "DM Mono", monospace; font-size: 11px; }
 .panel-heading .eyebrow { margin-bottom: 6px; font-size: 9px; }
