@@ -1,5 +1,5 @@
 {
-  "name": "CodeQuest — Chinmaya Vidyalaya Tarapur",
+  "name": "CodeQuest - Chinmaya Vidyalaya Tarapur",
   "short_name": "CodeQuest",
   "description": "A programming quiz for curious minds at Chinmaya Vidyalaya Tarapur.",
   "start_url": "./",
@@ -12,6 +12,21 @@
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Start Programming Quiz",
+      "short_name": "Start Quiz",
+      "url": "./",
+      "icons": [
+        {
+          "src": "assets/codequest-icon.svg",
+          "sizes": "any",
+          "type": "image/svg+xml",
+          "purpose": "any maskable"
+        }
+      ]
     }
   ]
 }

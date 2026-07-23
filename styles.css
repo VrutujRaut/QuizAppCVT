@@ -90,7 +90,10 @@ h1 em { color: var(--saffron); font-style: normal; }
 
 .level-panel { padding: 32px; background: var(--white); border: 1px solid rgba(23, 33, 61, .05); border-radius: 24px; box-shadow: var(--shadow); }
 body.dark-mode .level-panel, body.dark-mode .score-card { border-color: rgba(255, 255, 255, .08); }
-body.dark-mode .number-chip, body.dark-mode .level-icon, body.dark-mode .question-symbol, body.dark-mode .result-badge { background: rgba(245, 164, 69, .16); }
+body.dark-mode .number-chip, body.dark-mode .level-icon, body.dark-mode .question-symbol, body.dark-mode .result-badge {
+  color: #ffd6a0;
+  background: rgba(245, 164, 69, .18);
+}
 .panel-heading { display: flex; align-items: center; gap: 14px; margin-bottom: 26px; }
 .number-chip { display: grid; flex: 0 0 auto; width: 35px; height: 35px; place-items: center; border-radius: 50%; color: var(--deep-saffron); background: #fff1df; font-family: "DM Mono", monospace; font-size: 11px; }
 .panel-heading .eyebrow { margin-bottom: 6px; font-size: 9px; }
@@ -115,7 +118,15 @@ body.dark-mode .level-option.selected, body.dark-mode .answer-option:hover:not(:
 .resume-button { display: flex; align-items: center; justify-content: space-between; width: 100%; margin-top: 11px; padding: 11px 13px; color: var(--ink); background: var(--mint); border: 1px solid rgba(29, 143, 102, .24); border-radius: 11px; cursor: pointer; font-size: 11px; font-weight: 800; text-align: left; }
 .resume-button:hover { border-color: var(--success); }
 .resume-button strong { color: var(--success); font: 10px "DM Mono", monospace; }
-body.dark-mode .resume-button { color: var(--ink); background: rgba(29, 143, 102, .2); }
+body.dark-mode .resume-button {
+  color: #edf2ff;
+  background: rgba(29, 143, 102, .2);
+}
+body.dark-mode .resume-button strong { color: #8de4bd; }
+body.dark-mode .progress-track { background: #2a3650; }
+body.dark-mode .answer-key { color: #edf2ff; background: #293652; }
+body.dark-mode .achievement-chip { color: #edf2ff; background: #24314f; }
+body.dark-mode .help-heading button:hover { color: #edf2ff; background: #24314f; }
 
 .quiz-screen { width: min(820px, 100%); grid-template-rows: auto auto 1fr; margin: 32px auto 0; padding-bottom: 58px; }
 .quiz-topline { display: flex; justify-content: space-between; align-items: center; margin-bottom: 13px; color: var(--muted); font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
