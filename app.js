@@ -71,6 +71,34 @@ const quizBank = {
       answer: 1,
       note: "A URL is the address used to locate a resource on the web.",
     },
+    {
+      topic: "HTTP basics",
+      question: "Which status code usually means 'Not Found'?",
+      options: ["200", "301", "404", "500"],
+      answer: 2,
+      note: "404 is the standard HTTP status code when a resource cannot be found.",
+    },
+    {
+      topic: "Variables",
+      question: "Which type can hold a sequence of characters?",
+      options: ["Integer", "String", "Boolean", "Object"],
+      answer: 1,
+      note: "Strings are used to store text.",
+    },
+    {
+      topic: "Debugging",
+      question: "What tool helps inspect a web page's DOM and styles?",
+      options: ["Browser DevTools", "Text editor", "FTP client", "Email"],
+      answer: 0,
+      note: "Browser DevTools provide inspectors, consoles and network debugging.",
+    },
+    {
+      topic: "Algorithms",
+      question: "Which term describes breaking a problem into smaller pieces?",
+      options: ["Compilation", "Refactoring", "Decomposition", "Inheritance"],
+      answer: 2,
+      note: "Decomposition simplifies complex problems by dividing them into manageable tasks.",
+    },
   ],
   explorer: [
     {
@@ -146,6 +174,34 @@ const quizBank = {
       answer: 2,
       note: "Square brackets create a list in Python.",
     },
+    {
+      topic: "Asynchronous JS",
+      question: "Which pattern helps manage async code in modern JavaScript?",
+      options: ["Callbacks", "Promises", "Goto", "Macros"],
+      answer: 1,
+      note: "Promises (and async/await) make it easier to sequence asynchronous work.",
+    },
+    {
+      topic: "CSS selectors",
+      question: "Which selector targets elements by id?",
+      options: [".class", "#id", "*", ":hover"],
+      answer: 1,
+      note: "An id selector begins with # and matches the element with that id.",
+    },
+    {
+      topic: "Data structures",
+      question: "Which structure stores key/value pairs in JavaScript?",
+      options: ["Array", "Object", "Set", "Tuple"],
+      answer: 1,
+      note: "Objects map string keys to values; Maps are an alternative for arbitrary keys.",
+    },
+    {
+      topic: "Testing",
+      question: "What is a unit test for?",
+      options: ["To test a small unit of code", "To test entire system", "To style CSS", "To deploy"],
+      answer: 0,
+      note: "Unit tests check individual functions or modules in isolation.",
+    },
   ],
   challenger: [
     {
@@ -220,6 +276,34 @@ const quizBank = {
       options: ["Ignore it and keep coding", "Read it carefully and isolate the failing step", "Delete random lines", "Restart without checking"],
       answer: 1,
       note: "Error messages and a small reproducible example are valuable debugging clues.",
+    },
+    {
+      topic: "Optimisation",
+      question: "Which approach improves algorithm performance by reducing repeated work?",
+      options: ["Memoization", "Recursion", "Compilation", "Inlining"],
+      answer: 0,
+      note: "Memoization caches previous results to avoid repeated expensive calls.",
+    },
+    {
+      topic: "Security",
+      question: "What's an important practice to protect user passwords?",
+      options: ["Store plaintext", "Hash and salt", "Email them", "Log them to console"],
+      answer: 1,
+      note: "Hashing with a salt secures passwords against simple leaks.",
+    },
+    {
+      topic: "Datatypes",
+      question: "Which JavaScript value represents absence of value?",
+      options: ["0", "null", "undefined", "NaN"],
+      answer: 1,
+      note: "null is a deliberate absence value; undefined indicates uninitialized.",
+    },
+    {
+      topic: "Algorithms",
+      question: "Which algorithm sorts by repeatedly swapping adjacent out-of-order items?",
+      options: ["Quick sort", "Merge sort", "Bubble sort", "Heap sort"],
+      answer: 2,
+      note: "Bubble sort repeatedly steps through the list and swaps adjacent items.",
     },
   ],
 };
@@ -359,6 +443,7 @@ const elements = {
   questionTitle: document.querySelector("#question-title"),
   codeSnippet: document.querySelector("#code-snippet code"),
   codeBlock: document.querySelector("#code-snippet"),
+  questionCard: document.querySelector(".question-card"),
   answerOptions: document.querySelector("#answer-options"),
   feedback: document.querySelector("#feedback"),
   hint: document.querySelector("#question-hint"),
@@ -440,52 +525,93 @@ function changeScreen(screenId) {
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
-function selectLevel(level) {
-  appState.level = level;
-  elements.levelOptions.forEach((option) => {
-    const isSelected = option.dataset.level === level;
-    option.classList.toggle("selected", isSelected);
-    option.setAttribute("aria-checked", String(isSelected));
-  });
-}
+function renderQuestionContent() {
+  const question = appState.questions[appState.currentIndex];
+  const questionCount = appState.questions.length;
 
-function saveProgress() {
-  if (!appState.questions.length) return;
-  writeStoredValue(storageKeys.progress, {
-    level: appState.level,
-    questions: appState.questions,
-    currentIndex: appState.currentIndex,
-    score: appState.score,
-    correctAnswers: appState.correctAnswers,
-    streak: appState.streak,
-    bestStreak: appState.bestStreak,
-    fastCorrectAnswers: appState.fastCorrectAnswers,
-    answered: appState.answered,
-    selectedAnswer: appState.selectedAnswer,
-    secondsLeft: appState.secondsLeft,
-  });
-  updateResumeButton();
-}
+  elements.questionNumber.textContent = `Question ${String(appState.currentIndex + 1).padStart(2, "0")}`;
+  elements.questionTopic.textContent = question.topic;
+  elements.questionTitle.textContent = question.question;
+  elements.progressFill.style.width = `${((appState.currentIndex + 1) / questionCount) * 100}%`;
+  elements.hint.textContent = "Choose the answer that best fits.";
+  elements.feedback.className = "feedback";
+  elements.feedback.textContent = "";
+  elements.nextButton.disabled = true;
+  elements.nextButton.innerHTML = appState.currentIndex === questionCount - 1 ? 'See results <span aria-hidden="true">→</span>' : 'Next question <span aria-hidden="true">→</span>';
 
-function clearProgress() {
-  localStorage.removeItem(storageKeys.progress);
-  updateResumeButton();
-}
-
-function validProgress(progress) {
-  return progress && quizBank[progress.level] && Array.isArray(progress.questions) && progress.questions.length === 10
-    && Number.isInteger(progress.currentIndex) && progress.currentIndex >= 0 && progress.currentIndex < 10;
-}
-
-function updateResumeButton() {
-  const progress = readStoredValue(storageKeys.progress, null);
-  const canResume = validProgress(progress);
-  elements.resumeButton.hidden = !canResume;
-  if (canResume) {
-    elements.resumeDetail.textContent = `Question ${progress.currentIndex + 1}/10`;
+  if (question.code) {
+    elements.codeBlock.classList.add("show");
+    elements.codeSnippet.textContent = question.code;
+  } else {
+    elements.codeBlock.classList.remove("show");
+    elements.codeSnippet.textContent = "";
   }
+
+  elements.answerOptions.replaceChildren();
+  question.options.forEach((answer, index) => {
+    const option = document.createElement("button");
+    const key = document.createElement("span");
+    const text = document.createElement("span");
+    option.type = "button";
+    option.className = "answer-option";
+    option.dataset.answerIndex = index;
+    key.className = "answer-key";
+    key.textContent = labels[index];
+    text.className = "answer-text";
+    text.textContent = answer;
+    option.append(key, text);
+    option.addEventListener("click", () => selectAnswer(index));
+    elements.answerOptions.append(option);
+  });
+
+  // Staggered reveal for answer options
+  if (!appState.answered) {
+    const optionButtons = Array.from(elements.answerOptions.children);
+    optionButtons.forEach((btn, idx) => {
+      btn.classList.remove("animate-in");
+      btn.classList.remove("animate-out");
+      btn.style.transitionDelay = `${idx * 70}ms`;
+      // ensure starting state
+      btn.style.opacity = "0";
+    });
+    // trigger reveal on next tick
+    window.setTimeout(() => {
+      optionButtons.forEach((btn, idx) => {
+        setTimeout(() => {
+          btn.classList.add("animate-in");
+          btn.style.opacity = "";
+        }, idx * 70 + 20);
+      });
+    }, 10);
+  }
+
+  updateTimer();
+  clearInterval(appState.timerId);
+  if (appState.answered) restoreAnsweredQuestion();
+  else appState.timerId = setInterval(tickTimer, 1000);
+  saveProgress();
 }
 
+function renderQuestion() {
+  const card = elements.questionCard;
+  if (!card) {
+    renderQuestionContent();
+    return;
+  }
+
+  // Play exit animation, update content, then play enter animation.
+  card.classList.remove("animate-in");
+  card.classList.add("animate-out");
+  window.setTimeout(() => {
+    renderQuestionContent();
+    // Force reflow to ensure animation plays
+    // eslint-disable-next-line no-unused-expressions
+    card.offsetWidth;
+    card.classList.remove("animate-out");
+    card.classList.add("animate-in");
+    window.setTimeout(() => card.classList.remove("animate-in"), 320);
+  }, 220);
+}
 function startQuiz() {
   clearInterval(appState.timerId);
   appState.questions = shuffle(quizBank[appState.level]).slice(0, 10);
@@ -559,6 +685,8 @@ function renderQuestion() {
   else appState.timerId = setInterval(tickTimer, 1000);
   saveProgress();
 }
+
+
 
 function updateTimer() {
   const seconds = String(Math.max(0, appState.secondsLeft)).padStart(2, "0");
