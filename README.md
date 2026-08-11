@@ -32,9 +32,18 @@ The browser also saves theme and sound preferences, unlocked achievements, best 
 
 Use `Tab` and `Shift + Tab` to move through controls, `Enter` or `Space` to activate a focused button, `1`–`4` to answer, `N` or `Right Arrow` for the next question, `R` to restart from results, `M` for sound, `D` for dark mode, and `H` to open the controller guide. `Esc` closes the guide.
 
-## Edit quiz content
+## Edit quiz database & human comments
 
-Questions live in `app.js` inside `quizBank`. Each level contains ten questions and can be edited without changing the app logic. The score-specific end messages live in `scoreResponses` in the same file.
+Questions live in separate external database files with human comments documenting the structure:
+
+- **`quiz-database.csv`**: Primary CSV database file containing all questions, choices, code snippets, notes, and topics.
+  - `#` header comments explain the columns (`id,level,topic,question,code,options,answer,note`).
+  - `options` are pipe-separated (e.g. `const|let|fixed|value`).
+  - `answer` is a 0-based index (`0` = A, `1` = B, `2` = C, `3` = D).
+- **`quiz-database.json`**: Structured JSON database file containing the question records with schema instructions.
+- **`quiz-database.js`**: Fallback database script guaranteeing offline and `file://` URL browser compatibility.
+
+To add or modify questions, simply edit `quiz-database.csv` or `quiz-database.json`. The app dynamically parses and loads the database on startup.
 
 ## Sound and theme controls
 

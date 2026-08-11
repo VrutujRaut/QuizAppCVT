@@ -1,7 +1,24 @@
-
-
-
 <!DOCTYPE html>
+<!-- 
+  ==============================================================================
+  CODEQUEST — CHINMAYA VIDYALAYA TARAPUR
+  Interactive Web Programming Quiz Application
+  ==============================================================================
+  
+  DOCUMENTATION & HUMAN COMMENTS:
+  - Meta Content Security Policy (CSP): Configured with `connect-src 'self'` to 
+    allow fetching local `quiz-database.csv` and `quiz-database.json` files.
+  - Structure:
+    1. Header (.site-header): Branding, sound synthesizer toggle, theme switcher,
+       PWA install button, and live status indicator.
+    2. Screens (.screen):
+       - #home    : Difficulty level selection (Foundation, Explorer, Challenger).
+       - #quiz    : Active card, countdown timer, code snippet renderer, and answer options.
+       - #results : Score breakdown, achievement badges, and retry button.
+    3. Controls (.controller-guide): Accessible keyboard shortcut panel.
+    4. Scripts: Loads database fallback (`quiz-database.js`) before application logic (`app.js`).
+  ==============================================================================
+-->
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -10,28 +27,35 @@
       name="description"
       content="CodeQuest is a programming quiz experience for Chinmaya Vidyalaya Tarapur."
     />
+    <!-- Content Security Policy: updated connect-src to 'self' to permit local fetch requests -->
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; base-uri 'none'; object-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; frame-ancestors 'none'; form-action 'none';"
+      content="default-src 'self'; base-uri 'none'; object-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; form-action 'none';"
     />
     <meta name="theme-color" content="#17213d" />
     <title>CodeQuest | Chinmaya Vidyalaya Tarapur</title>
+    
+    <!-- Typography: DM Mono and Manrope from Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
+    
+    <!-- App Manifest, Stylesheet, and Favicon -->
     <link rel="manifest" href="manifest.webmanifest" />
     <link rel="stylesheet" href="styles.css" />
     <link rel="icon" type="image/svg+xml" href="assets/codequest-icon.svg" />
     <link rel="shortcut icon" href="assets/codequest-icon.svg" />
   </head>
   <body>
+    <!-- Dynamic background glow elements -->
     <div class="page-glow glow-one"></div>
     <div class="page-glow glow-two"></div>
 
     <main class="app-shell">
+      <!-- Site Header & Utility Controls -->
       <header class="site-header">
         <a class="brand" href="#home" aria-label="CodeQuest home">
           <span class="brand-mark" aria-hidden="true">
@@ -46,6 +70,7 @@
           </span>
         </a>
         <div class="header-actions">
+          <!-- Web Audio Synthesizer Mute Toggle -->
           <button id="sound-toggle" class="utility-button" type="button" aria-pressed="true" aria-label="Turn sound off" title="Sound on">
             <svg class="sound-on-icon" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M4 10v4h4l5 4V6L8 10H4Z" fill="currentColor" />
@@ -57,11 +82,13 @@
             </svg>
             <span>Sound</span>
           </button>
+          <!-- Theme Switcher (Dark Mode / Light Mode) -->
           <button id="theme-toggle" class="utility-button" type="button" aria-pressed="false" aria-label="Switch to dark mode" title="Light mode">
             <svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8" /><path d="M12 2v2.2M12 19.8V22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2 12h2.2M19.8 12H22M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></svg>
             <svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 15.1A8.5 8.5 0 0 1 8.9 3.6 8.5 8.5 0 1 0 20.4 15.1Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" /></svg>
             <span>Theme</span>
           </button>
+          <!-- PWA Installation Action -->
           <button id="install-button" class="utility-button install-button" type="button" hidden>
             <span aria-hidden="true">↓</span><span>Install</span>
           </button>
@@ -69,6 +96,7 @@
         </div>
       </header>
 
+      <!-- Welcome & Level Selection Screen -->
       <section id="home" class="screen welcome-screen active" aria-labelledby="welcome-title">
         <div class="hero-copy">
           <p class="eyebrow">Programming club · 2026</p>
@@ -93,6 +121,7 @@
             </div>
           </div>
 
+          <!-- Difficulty Radio Buttons -->
           <div id="level-options" class="level-options" role="radiogroup" aria-label="Quiz difficulty">
             <button class="level-option selected" type="button" data-level="foundation" role="radio" aria-checked="true">
               <span class="level-icon">◌</span>
@@ -122,14 +151,16 @@
         </div>
       </section>
 
+      <!-- Active Quiz Question Screen -->
       <section id="quiz" class="screen quiz-screen" aria-live="polite" aria-labelledby="question-title">
-          <div class="quiz-topline">
+        <div class="quiz-topline">
           <div class="quiz-meta"><span id="question-number">Question 01</span><span class="meta-divider"></span><span id="question-topic">JavaScript basics</span></div>
           <div class="timer" aria-label="Time remaining"><span class="timer-dot"></span><strong id="timer-value">00:45</strong></div>
         </div>
 
         <div class="progress-track" aria-label="Quiz progress"><span id="progress-fill"></span></div>
 
+        <!-- Question Display Card -->
         <article class="question-card">
           <div class="question-label"><span class="question-symbol">?</span><span>Quick check</span></div>
           <h2 id="question-title">Loading question…</h2>
@@ -145,6 +176,7 @@
         </article>
       </section>
 
+      <!-- End of Challenge Results Screen -->
       <section id="results" class="screen results-screen" aria-labelledby="results-title">
         <div class="result-orbit orbit-one"></div><div class="result-orbit orbit-two"></div>
         <p id="result-kicker" class="eyebrow">Challenge complete</p>
@@ -164,6 +196,7 @@
       </section>
     </main>
 
+    <!-- Accessible Floating Keyboard Controller Guide -->
     <aside class="controller-guide" aria-label="Keyboard controls">
       <button id="help-toggle" class="help-toggle" type="button" aria-expanded="false" aria-controls="help-panel">
         <span class="help-icon" aria-hidden="true">⌨</span>
@@ -181,6 +214,10 @@
     </aside>
 
     <footer>CODEQUEST · LEARN BY DOING</footer>
+
+    <!-- Database fallback script (runs offline or on file://) -->
+    <script src="quiz-database.js"></script>
+    <!-- Application Logic -->
     <script src="app.js"></script>
   </body>
 </html>

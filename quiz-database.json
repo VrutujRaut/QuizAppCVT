@@ -1,0 +1,365 @@
+{
+  "_meta": {
+    "title": "CodeQuest Quiz Database (JSON Format)",
+    "institution": "Chinmaya Vidyalaya Tarapur",
+    "description": "Structured JSON database storing questions, choices, answers, code snippets, notes, and topics for all difficulty levels.",
+    "human_instructions": [
+      "To add a new question, append a new object under the appropriate level ('foundation', 'explorer', or 'challenger').",
+      "Field 'topic': Short label describing the concept tested.",
+      "Field 'question': The main question prompt.",
+      "Field 'code': (Optional) Code block string to render with formatting.",
+      "Field 'options': Array of exactly 4 strings representing multiple-choice answers.",
+      "Field 'answer': 0-indexed integer (0 for Option A, 1 for Option B, 2 for Option C, 3 for Option D).",
+      "Field 'note': Educational explanation displayed after an answer is submitted."
+    ]
+  },
+  "foundation": [
+    {
+      "id": 1,
+      "topic": "JavaScript basics",
+      "question": "Which keyword creates a variable that can be updated later?",
+      "options": ["const", "let", "fixed", "value"],
+      "answer": 1,
+      "note": "let creates a block-scoped variable whose value may be reassigned."
+    },
+    {
+      "id": 2,
+      "topic": "HTML fundamentals",
+      "question": "Which HTML element is used for the largest page heading?",
+      "options": ["<heading>", "<head>", "<h1>", "<title>"],
+      "answer": 2,
+      "note": "<h1> represents the top-level heading in a page section."
+    },
+    {
+      "id": 3,
+      "topic": "Python basics",
+      "question": "What does this Python code print?",
+      "code": "print(3 * \"hi\")",
+      "options": ["hi hi hi", "hihihi", "6", "An error"],
+      "answer": 1,
+      "note": "Multiplying a string repeats it, so the text becomes hihihi."
+    },
+    {
+      "id": 4,
+      "topic": "Computational thinking",
+      "question": "An algorithm is best described as…",
+      "options": ["A programming language", "A step-by-step way to solve a problem", "A computer part", "A type of website"],
+      "answer": 1,
+      "note": "Algorithms are clear instructions for completing a task or solving a problem."
+    },
+    {
+      "id": 5,
+      "topic": "CSS basics",
+      "question": "Which CSS property changes the colour of text?",
+      "options": ["font-color", "text-colour", "color", "ink"],
+      "answer": 2,
+      "note": "The color property controls the foreground text colour in CSS."
+    },
+    {
+      "id": 6,
+      "topic": "Boolean logic",
+      "question": "Which value is a Boolean value?",
+      "options": ["\"yes\"", "42", "true", "null"],
+      "answer": 2,
+      "note": "A Boolean can only be true or false."
+    },
+    {
+      "id": 7,
+      "topic": "Programming concepts",
+      "question": "What is a loop useful for?",
+      "options": ["Repeating an instruction", "Drawing a web page", "Naming a variable", "Turning off a computer"],
+      "answer": 0,
+      "note": "Loops run a set of instructions again, often while a condition is true."
+    },
+    {
+      "id": 8,
+      "topic": "Debugging",
+      "question": "What is a bug in a program?",
+      "options": ["A feature that works well", "An error that causes an unexpected result", "A small computer", "A type of loop"],
+      "answer": 1,
+      "note": "A bug is a mistake or flaw that makes the program behave incorrectly."
+    },
+    {
+      "id": 9,
+      "topic": "Data types",
+      "question": "Which data type is most suitable for a whole number like 18?",
+      "options": ["String", "Boolean", "Integer", "Array"],
+      "answer": 2,
+      "note": "An integer stores a whole number with no decimal part."
+    },
+    {
+      "id": 10,
+      "topic": "Web basics",
+      "question": "What does URL stand for?",
+      "options": ["Universal Reading Link", "Uniform Resource Locator", "User Result List", "Unified Route Language"],
+      "answer": 1,
+      "note": "A URL is the address used to locate a resource on the web."
+    },
+    {
+      "id": 11,
+      "topic": "HTTP basics",
+      "question": "Which status code usually means 'Not Found'?",
+      "options": ["200", "301", "404", "500"],
+      "answer": 2,
+      "note": "404 is the standard HTTP status code when a resource cannot be found."
+    },
+    {
+      "id": 12,
+      "topic": "Variables",
+      "question": "Which type can hold a sequence of characters?",
+      "options": ["Integer", "String", "Boolean", "Object"],
+      "answer": 1,
+      "note": "Strings are used to store text."
+    },
+    {
+      "id": 13,
+      "topic": "Debugging",
+      "question": "What tool helps inspect a web page's DOM and styles?",
+      "options": ["Browser DevTools", "Text editor", "FTP client", "Email"],
+      "answer": 0,
+      "note": "Browser DevTools provide inspectors, consoles and network debugging."
+    },
+    {
+      "id": 14,
+      "topic": "Algorithms",
+      "question": "Which term describes breaking a problem into smaller pieces?",
+      "options": ["Compilation", "Refactoring", "Decomposition", "Inheritance"],
+      "answer": 2,
+      "note": "Decomposition simplifies complex problems by dividing them into manageable tasks."
+    }
+  ],
+  "explorer": [
+    {
+      "id": 15,
+      "topic": "JavaScript arrays",
+      "question": "What is the result of this expression?",
+      "code": "[2, 4, 6].length",
+      "options": ["2", "3", "6", "12"],
+      "answer": 1,
+      "note": "The length property counts how many items are in the array."
+    },
+    {
+      "id": 16,
+      "topic": "Python conditionals",
+      "question": "What will the code print?",
+      "code": "score = 76\nif score >= 75:\n    print(\"Pass\")\nelse:\n    print(\"Try again\")",
+      "options": ["Pass", "Try again", "76", "Nothing"],
+      "answer": 0,
+      "note": "Because 76 is at least 75, the first branch runs."
+    },
+    {
+      "id": 17,
+      "topic": "Functions",
+      "question": "Why do programmers create functions?",
+      "options": ["To group reusable instructions", "To make files bigger", "To avoid variables", "To turn code into HTML"],
+      "answer": 0,
+      "note": "Functions package a useful task so it can be called whenever needed."
+    },
+    {
+      "id": 18,
+      "topic": "HTML semantics",
+      "question": "Which element best represents the main content of a page?",
+      "options": ["<main>", "<div>", "<body>", "<section>"],
+      "answer": 0,
+      "note": "<main> marks the dominant content unique to that document."
+    },
+    {
+      "id": 19,
+      "topic": "Loops",
+      "question": "How many times does this loop run?",
+      "code": "for (let index = 0; index < 4; index++) {\n  console.log(index);\n}",
+      "options": ["3", "4", "5", "It never stops"],
+      "answer": 1,
+      "note": "The index takes the values 0, 1, 2 and 3—four runs in total."
+    },
+    {
+      "id": 20,
+      "topic": "Binary",
+      "question": "What is binary 1010 in decimal?",
+      "options": ["8", "10", "12", "14"],
+      "answer": 1,
+      "note": "1010 is 8 + 2, which equals 10 in decimal."
+    },
+    {
+      "id": 21,
+      "topic": "JavaScript methods",
+      "question": "Which array method adds an item to the end of an array?",
+      "options": ["pop()", "shift()", "push()", "slice()"],
+      "answer": 2,
+      "note": "push() appends one or more items to an array."
+    },
+    {
+      "id": 22,
+      "topic": "Problem solving",
+      "question": "What is a good first step before coding a larger project?",
+      "options": ["Write every line quickly", "Plan the problem and break it into parts", "Choose the longest variable names", "Search for a finished project to copy"],
+      "answer": 1,
+      "note": "Breaking a problem into smaller tasks makes it much easier to design and test."
+    },
+    {
+      "id": 23,
+      "topic": "CSS layout",
+      "question": "Which CSS layout system is especially useful for rows and columns?",
+      "options": ["Grid", "Opacity", "Border", "Transform"],
+      "answer": 0,
+      "note": "CSS Grid is designed for two-dimensional page layouts."
+    },
+    {
+      "id": 24,
+      "topic": "Python lists",
+      "question": "Which line creates a Python list?",
+      "options": ["names = (\"Asha\", \"Ravi\")", "names = {\"Asha\", \"Ravi\"}", "names = [\"Asha\", \"Ravi\"]", "names = \"Asha, Ravi\""],
+      "answer": 2,
+      "note": "Square brackets create a list in Python."
+    },
+    {
+      "id": 25,
+      "topic": "Asynchronous JS",
+      "question": "Which pattern helps manage async code in modern JavaScript?",
+      "options": ["Callbacks", "Promises", "Goto", "Macros"],
+      "answer": 1,
+      "note": "Promises (and async/await) make it easier to sequence asynchronous work."
+    },
+    {
+      "id": 26,
+      "topic": "CSS selectors",
+      "question": "Which selector targets elements by id?",
+      "options": [".class", "#id", "*", ":hover"],
+      "answer": 1,
+      "note": "An id selector begins with # and matches the element with that id."
+    },
+    {
+      "id": 27,
+      "topic": "Data structures",
+      "question": "Which structure stores key/value pairs in JavaScript?",
+      "options": ["Array", "Object", "Set", "Tuple"],
+      "answer": 1,
+      "note": "Objects map string keys to values; Maps are an alternative for arbitrary keys."
+    },
+    {
+      "id": 28,
+      "topic": "Testing",
+      "question": "What is a unit test for?",
+      "options": ["To test a small unit of code", "To test entire system", "To style CSS", "To deploy"],
+      "answer": 0,
+      "note": "Unit tests check individual functions or modules in isolation."
+    }
+  ],
+  "challenger": [
+    {
+      "id": 29,
+      "topic": "JavaScript equality",
+      "question": "What is logged by this code?",
+      "code": "console.log(\"5\" === 5);",
+      "options": ["true", "false", "5", "An error"],
+      "answer": 1,
+      "note": "Strict equality compares both value and type, and these types are different."
+    },
+    {
+      "id": 30,
+      "topic": "Algorithms",
+      "question": "Which search strategy checks the middle of a sorted list first?",
+      "options": ["Linear search", "Binary search", "Bubble sort", "Recursion"],
+      "answer": 1,
+      "note": "Binary search halves the remaining sorted range after each comparison."
+    },
+    {
+      "id": 31,
+      "topic": "Python strings",
+      "question": "What does this expression evaluate to?",
+      "code": "\"Tarapur\"[2:5]",
+      "options": ["\"rap\"", "\"rapu\"", "\"Tar\"", "\"apur\""],
+      "answer": 0,
+      "note": "A slice includes index 2 up to, but not including, index 5."
+    },
+    {
+      "id": 32,
+      "topic": "Big O notation",
+      "question": "What does O(1) usually describe?",
+      "options": ["Constant time", "One line of code", "A one-item array", "A slow algorithm"],
+      "answer": 0,
+      "note": "Constant-time work stays about the same as the input size grows."
+    },
+    {
+      "id": 33,
+      "topic": "JavaScript scope",
+      "question": "Which keyword creates a block-scoped variable that cannot be reassigned?",
+      "options": ["var", "let", "const", "static"],
+      "answer": 2,
+      "note": "const is block-scoped and prevents reassignment of the variable binding."
+    },
+    {
+      "id": 34,
+      "topic": "Databases",
+      "question": "Which SQL command reads data from a table?",
+      "options": ["GET", "SELECT", "FETCH", "OPEN"],
+      "answer": 1,
+      "note": "SELECT queries rows and columns from a database table."
+    },
+    {
+      "id": 35,
+      "topic": "Recursion",
+      "question": "What is essential in a recursive function?",
+      "options": ["A base case", "A global variable", "A while loop", "An HTML tag"],
+      "answer": 0,
+      "note": "A base case stops the function from calling itself forever."
+    },
+    {
+      "id": 36,
+      "topic": "Objects",
+      "question": "How would you access the value of the name property?",
+      "code": "const student = { name: \"Ira\", grade: 9 };",
+      "options": ["student(name)", "student[name]", "student.name", "name.student"],
+      "answer": 2,
+      "note": "Dot notation reads a named property from an object."
+    },
+    {
+      "id": 37,
+      "topic": "Security basics",
+      "question": "What is the safest way to manage a password?",
+      "options": ["Share it with teammates", "Use a short memorable word", "Store it in a trusted password manager", "Put it in source code"],
+      "answer": 2,
+      "note": "A password manager can create and store strong, unique passwords safely."
+    },
+    {
+      "id": 38,
+      "topic": "Debugging",
+      "question": "What is the most useful first response to an unexpected error message?",
+      "options": ["Ignore it and keep coding", "Read it carefully and isolate the failing step", "Delete random lines", "Restart without checking"],
+      "answer": 1,
+      "note": "Error messages and a small reproducible example are valuable debugging clues."
+    },
+    {
+      "id": 39,
+      "topic": "Optimisation",
+      "question": "Which approach improves algorithm performance by reducing repeated work?",
+      "options": ["Memoization", "Recursion", "Compilation", "Inlining"],
+      "answer": 0,
+      "note": "Memoization caches previous results to avoid repeated expensive calls."
+    },
+    {
+      "id": 40,
+      "topic": "Security",
+      "question": "What's an important practice to protect user passwords?",
+      "options": ["Store plaintext", "Hash and salt", "Email them", "Log them to console"],
+      "answer": 1,
+      "note": "Hashing with a salt secures passwords against simple leaks."
+    },
+    {
+      "id": 41,
+      "topic": "Datatypes",
+      "question": "Which JavaScript value represents absence of value?",
+      "options": ["0", "null", "undefined", "NaN"],
+      "answer": 1,
+      "note": "null is a deliberate absence value; undefined indicates uninitialized."
+    },
+    {
+      "id": 42,
+      "topic": "Algorithms",
+      "question": "Which algorithm sorts by repeatedly swapping adjacent out-of-order items?",
+      "options": ["Quick sort", "Merge sort", "Bubble sort", "Heap sort"],
+      "answer": 2,
+      "note": "Bubble sort repeatedly steps through the list and swaps adjacent items."
+    }
+  ]
+}

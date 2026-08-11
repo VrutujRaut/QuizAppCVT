@@ -1,315 +1,49 @@
-const quizBank = {
-  foundation: [
-    {
-      topic: "JavaScript basics",
-      question: "Which keyword creates a variable that can be updated later?",
-      options: ["const", "let", "fixed", "value"],
-      answer: 1,
-      note: "let creates a block-scoped variable whose value may be reassigned.",
-    },
-    {
-      topic: "HTML fundamentals",
-      question: "Which HTML element is used for the largest page heading?",
-      options: ["<heading>", "<head>", "<h1>", "<title>"],
-      answer: 2,
-      note: "<h1> represents the top-level heading in a page section.",
-    },
-    {
-      topic: "Python basics",
-      question: "What does this Python code print?",
-      code: 'print(3 * "hi")',
-      options: ["hi hi hi", "hihihi", "6", "An error"],
-      answer: 1,
-      note: "Multiplying a string repeats it, so the text becomes hihihi.",
-    },
-    {
-      topic: "Computational thinking",
-      question: "An algorithm is best described as…",
-      options: ["A programming language", "A step-by-step way to solve a problem", "A computer part", "A type of website"],
-      answer: 1,
-      note: "Algorithms are clear instructions for completing a task or solving a problem.",
-    },
-    {
-      topic: "CSS basics",
-      question: "Which CSS property changes the colour of text?",
-      options: ["font-color", "text-colour", "color", "ink"],
-      answer: 2,
-      note: "The color property controls the foreground text colour in CSS.",
-    },
-    {
-      topic: "Boolean logic",
-      question: "Which value is a Boolean value?",
-      options: ['"yes"', "42", "true", "null"],
-      answer: 2,
-      note: "A Boolean can only be true or false.",
-    },
-    {
-      topic: "Programming concepts",
-      question: "What is a loop useful for?",
-      options: ["Repeating an instruction", "Drawing a web page", "Naming a variable", "Turning off a computer"],
-      answer: 0,
-      note: "Loops run a set of instructions again, often while a condition is true.",
-    },
-    {
-      topic: "Debugging",
-      question: "What is a bug in a program?",
-      options: ["A feature that works well", "An error that causes an unexpected result", "A small computer", "A type of loop"],
-      answer: 1,
-      note: "A bug is a mistake or flaw that makes the program behave incorrectly.",
-    },
-    {
-      topic: "Data types",
-      question: "Which data type is most suitable for a whole number like 18?",
-      options: ["String", "Boolean", "Integer", "Array"],
-      answer: 2,
-      note: "An integer stores a whole number with no decimal part.",
-    },
-    {
-      topic: "Web basics",
-      question: "What does URL stand for?",
-      options: ["Universal Reading Link", "Uniform Resource Locator", "User Result List", "Unified Route Language"],
-      answer: 1,
-      note: "A URL is the address used to locate a resource on the web.",
-    },
-    {
-      topic: "HTTP basics",
-      question: "Which status code usually means 'Not Found'?",
-      options: ["200", "301", "404", "500"],
-      answer: 2,
-      note: "404 is the standard HTTP status code when a resource cannot be found.",
-    },
-    {
-      topic: "Variables",
-      question: "Which type can hold a sequence of characters?",
-      options: ["Integer", "String", "Boolean", "Object"],
-      answer: 1,
-      note: "Strings are used to store text.",
-    },
-    {
-      topic: "Debugging",
-      question: "What tool helps inspect a web page's DOM and styles?",
-      options: ["Browser DevTools", "Text editor", "FTP client", "Email"],
-      answer: 0,
-      note: "Browser DevTools provide inspectors, consoles and network debugging.",
-    },
-    {
-      topic: "Algorithms",
-      question: "Which term describes breaking a problem into smaller pieces?",
-      options: ["Compilation", "Refactoring", "Decomposition", "Inheritance"],
-      answer: 2,
-      note: "Decomposition simplifies complex problems by dividing them into manageable tasks.",
-    },
-  ],
-  explorer: [
-    {
-      topic: "JavaScript arrays",
-      question: "What is the result of this expression?",
-      code: "[2, 4, 6].length",
-      options: ["2", "3", "6", "12"],
-      answer: 1,
-      note: "The length property counts how many items are in the array.",
-    },
-    {
-      topic: "Python conditionals",
-      question: "What will the code print?",
-      code: "score = 76\nif score >= 75:\n    print(\"Pass\")\nelse:\n    print(\"Try again\")",
-      options: ["Pass", "Try again", "76", "Nothing"],
-      answer: 0,
-      note: "Because 76 is at least 75, the first branch runs.",
-    },
-    {
-      topic: "Functions",
-      question: "Why do programmers create functions?",
-      options: ["To group reusable instructions", "To make files bigger", "To avoid variables", "To turn code into HTML"],
-      answer: 0,
-      note: "Functions package a useful task so it can be called whenever needed.",
-    },
-    {
-      topic: "HTML semantics",
-      question: "Which element best represents the main content of a page?",
-      options: ["<main>", "<div>", "<body>", "<section>"],
-      answer: 0,
-      note: "<main> marks the dominant content unique to that document.",
-    },
-    {
-      topic: "Loops",
-      question: "How many times does this loop run?",
-      code: "for (let index = 0; index < 4; index++) {\n  console.log(index);\n}",
-      options: ["3", "4", "5", "It never stops"],
-      answer: 1,
-      note: "The index takes the values 0, 1, 2 and 3—four runs in total.",
-    },
-    {
-      topic: "Binary",
-      question: "What is binary 1010 in decimal?",
-      options: ["8", "10", "12", "14"],
-      answer: 1,
-      note: "1010 is 8 + 2, which equals 10 in decimal.",
-    },
-    {
-      topic: "JavaScript methods",
-      question: "Which array method adds an item to the end of an array?",
-      options: ["pop()", "shift()", "push()", "slice()"],
-      answer: 2,
-      note: "push() appends one or more items to an array.",
-    },
-    {
-      topic: "Problem solving",
-      question: "What is a good first step before coding a larger project?",
-      options: ["Write every line quickly", "Plan the problem and break it into parts", "Choose the longest variable names", "Search for a finished project to copy"],
-      answer: 1,
-      note: "Breaking a problem into smaller tasks makes it much easier to design and test.",
-    },
-    {
-      topic: "CSS layout",
-      question: "Which CSS layout system is especially useful for rows and columns?",
-      options: ["Grid", "Opacity", "Border", "Transform"],
-      answer: 0,
-      note: "CSS Grid is designed for two-dimensional page layouts.",
-    },
-    {
-      topic: "Python lists",
-      question: "Which line creates a Python list?",
-      options: ['names = ("Asha", "Ravi")', 'names = {"Asha", "Ravi"}', 'names = ["Asha", "Ravi"]', 'names = "Asha, Ravi"'],
-      answer: 2,
-      note: "Square brackets create a list in Python.",
-    },
-    {
-      topic: "Asynchronous JS",
-      question: "Which pattern helps manage async code in modern JavaScript?",
-      options: ["Callbacks", "Promises", "Goto", "Macros"],
-      answer: 1,
-      note: "Promises (and async/await) make it easier to sequence asynchronous work.",
-    },
-    {
-      topic: "CSS selectors",
-      question: "Which selector targets elements by id?",
-      options: [".class", "#id", "*", ":hover"],
-      answer: 1,
-      note: "An id selector begins with # and matches the element with that id.",
-    },
-    {
-      topic: "Data structures",
-      question: "Which structure stores key/value pairs in JavaScript?",
-      options: ["Array", "Object", "Set", "Tuple"],
-      answer: 1,
-      note: "Objects map string keys to values; Maps are an alternative for arbitrary keys.",
-    },
-    {
-      topic: "Testing",
-      question: "What is a unit test for?",
-      options: ["To test a small unit of code", "To test entire system", "To style CSS", "To deploy"],
-      answer: 0,
-      note: "Unit tests check individual functions or modules in isolation.",
-    },
-  ],
-  challenger: [
-    {
-      topic: "JavaScript equality",
-      question: "What is logged by this code?",
-      code: "console.log(\"5\" === 5);",
-      options: ["true", "false", "5", "An error"],
-      answer: 1,
-      note: "Strict equality compares both value and type, and these types are different.",
-    },
-    {
-      topic: "Algorithms",
-      question: "Which search strategy checks the middle of a sorted list first?",
-      options: ["Linear search", "Binary search", "Bubble sort", "Recursion"],
-      answer: 1,
-      note: "Binary search halves the remaining sorted range after each comparison.",
-    },
-    {
-      topic: "Python strings",
-      question: "What does this expression evaluate to?",
-      code: '"Tarapur"[2:5]',
-      options: ['"rap"', '"rapu"', '"Tar"', '"apur"'],
-      answer: 0,
-      note: "A slice includes index 2 up to, but not including, index 5.",
-    },
-    {
-      topic: "Big O notation",
-      question: "What does O(1) usually describe?",
-      options: ["Constant time", "One line of code", "A one-item array", "A slow algorithm"],
-      answer: 0,
-      note: "Constant-time work stays about the same as the input size grows.",
-    },
-    {
-      topic: "JavaScript scope",
-      question: "Which keyword creates a block-scoped variable that cannot be reassigned?",
-      options: ["var", "let", "const", "static"],
-      answer: 2,
-      note: "const is block-scoped and prevents reassignment of the variable binding.",
-    },
-    {
-      topic: "Databases",
-      question: "Which SQL command reads data from a table?",
-      options: ["GET", "SELECT", "FETCH", "OPEN"],
-      answer: 1,
-      note: "SELECT queries rows and columns from a database table.",
-    },
-    {
-      topic: "Recursion",
-      question: "What is essential in a recursive function?",
-      options: ["A base case", "A global variable", "A while loop", "An HTML tag"],
-      answer: 0,
-      note: "A base case stops the function from calling itself forever.",
-    },
-    {
-      topic: "Objects",
-      question: "How would you access the value of the name property?",
-      code: 'const student = { name: "Ira", grade: 9 };',
-      options: ["student(name)", "student[name]", "student.name", "name.student"],
-      answer: 2,
-      note: "Dot notation reads a named property from an object.",
-    },
-    {
-      topic: "Security basics",
-      question: "What is the safest way to manage a password?",
-      options: ["Share it with teammates", "Use a short memorable word", "Store it in a trusted password manager", "Put it in source code"],
-      answer: 2,
-      note: "A password manager can create and store strong, unique passwords safely.",
-    },
-    {
-      topic: "Debugging",
-      question: "What is the most useful first response to an unexpected error message?",
-      options: ["Ignore it and keep coding", "Read it carefully and isolate the failing step", "Delete random lines", "Restart without checking"],
-      answer: 1,
-      note: "Error messages and a small reproducible example are valuable debugging clues.",
-    },
-    {
-      topic: "Optimisation",
-      question: "Which approach improves algorithm performance by reducing repeated work?",
-      options: ["Memoization", "Recursion", "Compilation", "Inlining"],
-      answer: 0,
-      note: "Memoization caches previous results to avoid repeated expensive calls.",
-    },
-    {
-      topic: "Security",
-      question: "What's an important practice to protect user passwords?",
-      options: ["Store plaintext", "Hash and salt", "Email them", "Log them to console"],
-      answer: 1,
-      note: "Hashing with a salt secures passwords against simple leaks.",
-    },
-    {
-      topic: "Datatypes",
-      question: "Which JavaScript value represents absence of value?",
-      options: ["0", "null", "undefined", "NaN"],
-      answer: 1,
-      note: "null is a deliberate absence value; undefined indicates uninitialized.",
-    },
-    {
-      topic: "Algorithms",
-      question: "Which algorithm sorts by repeatedly swapping adjacent out-of-order items?",
-      options: ["Quick sort", "Merge sort", "Bubble sort", "Heap sort"],
-      answer: 2,
-      note: "Bubble sort repeatedly steps through the list and swaps adjacent items.",
-    },
-  ],
+/**
+ * ==============================================================================
+ * CODEQUEST APPLICATION ENGINE (app.js)
+ * Chinmaya Vidyalaya Tarapur — Programming Quiz Platform
+ * ==============================================================================
+ * 
+ * CORE MODULE ARCHITECTURE:
+ * 1. Database Parsing & Loading:
+ *    - `parseCSVQuizDatabase(csvText)`: Parses CSV formatted quiz database.
+ *    - `loadQuizDatabase()`: Fetches `quiz-database.csv` asynchronously or falls
+ *      back to `window.QUIZ_DATABASE.rawCSV` for offline / file:// protocol.
+ * 2. State & Storage Management:
+ *    - `appState`: Central reactive state store for user score, timer, and current level.
+ *    - `localStorage`: Remembers user achievements, best score, sound, and dark theme.
+ * 3. User Interface Renderer:
+ *    - Screen switching, animated card transitions, option buttons, and timer bar.
+ * 4. Sound Synthesis Engine:
+ *    - Real-time Web Audio API sound synthesizer (no external MP3/WAV files required).
+ * 5. Event Listeners & Keyboard Accessibility:
+ *    - Full keyboard navigation (1-4 answers, N for next, M for sound, D for theme).
+ * ==============================================================================
+ */
+
+/**
+ * Dynamic quiz bank data structure populated from CSV database.
+ * Formatted as: { foundation: [...], explorer: [...], challenger: [...] }
+ */
+let quizBank = {
+  foundation: [],
+  explorer: [],
+  challenger: [],
 };
 
+/**
+ * Points rewarded per correct answer for each difficulty level.
+ */
 const levelPoints = { foundation: 10, explorer: 15, challenger: 20 };
+
+/**
+ * Option key labels corresponding to indices 0, 1, 2, 3.
+ */
 const labels = ["A", "B", "C", "D"];
+
+/**
+ * Result screen messaging based on the total number of correct answers (0-10).
+ */
 const scoreResponses = [
   {
     kicker: "Every expert begins here",
@@ -368,6 +102,9 @@ const scoreResponses = [
   },
 ];
 
+/**
+ * LocalStorage keys for saving progress, profile, and browser preferences.
+ */
 const storageKeys = {
   profile: "codequest-profile",
   progress: "codequest-progress",
@@ -375,6 +112,9 @@ const storageKeys = {
   theme: "codequest-theme",
 };
 
+/**
+ * Achievement badge definitions and evaluation conditions.
+ */
 const achievementDefinitions = [
   { id: "first-run", icon: "✦", label: "First Run", meets: (profile) => profile.completedQuizzes >= 1 },
   { id: "three-streak", icon: "⚡", label: "On a Roll", meets: (_profile, state) => state.bestStreak >= 3 },
@@ -383,6 +123,11 @@ const achievementDefinitions = [
   { id: "pathfinder", icon: "◆", label: "Pathfinder", meets: (profile) => profile.completedLevels.length === 3 },
 ];
 
+/**
+ * Helper function to safely read JSON values from LocalStorage with fallback.
+ * @param {string} key - LocalStorage key name.
+ * @param {any} fallback - Default value if key is absent or invalid.
+ */
 function readStoredValue(key, fallback) {
   try {
     const stored = localStorage.getItem(key);
@@ -392,14 +137,149 @@ function readStoredValue(key, fallback) {
   }
 }
 
+/**
+ * Helper function to safely serialize and write values to LocalStorage.
+ * @param {string} key - LocalStorage key name.
+ * @param {any} value - Value object or primitive to serialize.
+ */
 function writeStoredValue(key, value) {
   try {
     localStorage.setItem(key, JSON.stringify(value));
   } catch {
-    // Saving is optional; the quiz remains playable when browser storage is unavailable.
+    // Graceful silent fallback if browser storage is restricted.
   }
 }
 
+/**
+ * Parses raw CSV database text into a structured JS quizBank object.
+ * Ignores comment lines starting with '#', column headers, and parses quoted multiline strings.
+ * @param {string} csvText - Content of quiz-database.csv file.
+ * @returns {object} Parsed database object grouped by difficulty level.
+ */
+function parseCSVQuizDatabase(csvText) {
+  const bank = { foundation: [], explorer: [], challenger: [] };
+  if (!csvText || typeof csvText !== "string") return bank;
+
+  // Split lines while respecting double-quoted multiline strings
+  const rows = [];
+  let currentRow = "";
+  let insideQuotes = false;
+
+  for (let i = 0; i < csvText.length; i++) {
+    const char = csvText[i];
+    const nextChar = csvText[i + 1];
+
+    if (char === '"') {
+      if (insideQuotes && nextChar === '"') {
+        currentRow += '"';
+        i++; // skip escaped quote pair ""
+      } else {
+        insideQuotes = !insideQuotes;
+        currentRow += '"';
+      }
+    } else if ((char === "\r" || char === "\n") && !insideQuotes) {
+      if (char === "\r" && nextChar === "\n") i++;
+      if (currentRow.trim()) rows.push(currentRow);
+      currentRow = "";
+    } else {
+      currentRow += char;
+    }
+  }
+  if (currentRow.trim()) rows.push(currentRow);
+
+  // Process rows and map cells into question objects
+  rows.forEach((row) => {
+    const trimmed = row.trim();
+    // Skip human documentation header comments starting with #
+    if (trimmed.startsWith("#") || !trimmed) return;
+
+    // Parse CSV cells respecting quotes and delimiters
+    const cells = [];
+    let currentCell = "";
+    let inQuotes = false;
+
+    for (let i = 0; i < row.length; i++) {
+      const c = row[i];
+      const next = row[i + 1];
+
+      if (c === '"') {
+        if (inQuotes && next === '"') {
+          currentCell += '"';
+          i++;
+        } else {
+          inQuotes = !inQuotes;
+        }
+      } else if (c === "," && !inQuotes) {
+        cells.push(currentCell);
+        currentCell = "";
+      } else {
+        currentCell += c;
+      }
+    }
+    cells.push(currentCell);
+
+    // Skip CSV header line ("id,level,topic...")
+    if (cells[0] && cells[0].toLowerCase() === "id") return;
+
+    if (cells.length >= 8) {
+      const level = cells[1].trim().toLowerCase();
+      const topic = cells[2].trim();
+      const question = cells[3].trim();
+      const code = cells[4];
+      const rawOptions = cells[5].trim();
+      const answer = parseInt(cells[6].trim(), 10);
+      const note = cells[7].trim();
+
+      const options = rawOptions ? rawOptions.split("|").map((opt) => opt.trim()) : [];
+
+      if (bank[level] && question && options.length === 4) {
+        const item = {
+          topic,
+          question,
+          options,
+          answer: Number.isNaN(answer) ? 0 : answer,
+          note,
+        };
+        if (code && code.trim()) {
+          item.code = code;
+        }
+        bank[level].push(item);
+      }
+    }
+  });
+
+  return bank;
+}
+
+/**
+ * Asynchronously loads quiz questions from `quiz-database.csv` (or `quiz-database.json`).
+ * Falls back to embedded `window.QUIZ_DATABASE.rawCSV` if opened directly over `file://`.
+ */
+async function loadQuizDatabase() {
+  try {
+    // Attempt HTTP fetch of quiz-database.csv
+    const response = await fetch("./quiz-database.csv");
+    if (response.ok) {
+      const csvText = await response.text();
+      const parsedBank = parseCSVQuizDatabase(csvText);
+      if (parsedBank.foundation.length > 0) {
+        quizBank = parsedBank;
+        return;
+      }
+    }
+  } catch {
+    // Ignore fetch errors (e.g. file:// protocol restriction) and proceed to fallback
+  }
+
+  // Fallback: Read raw CSV from global offline script (quiz-database.js)
+  if (window.QUIZ_DATABASE && window.QUIZ_DATABASE.rawCSV) {
+    quizBank = parseCSVQuizDatabase(window.QUIZ_DATABASE.rawCSV);
+  }
+}
+
+/**
+ * Initializes stored user profile metadata.
+ */
 function createProfile() {
   const storedProfile = readStoredValue(storageKeys.profile, {});
   return {
@@ -410,6 +290,9 @@ function createProfile() {
   };
 }
 
+/**
+ * Central application state object.
+ */
 const appState = {
   level: "foundation",
   questions: [],
@@ -430,6 +313,9 @@ const appState = {
 let audioContext;
 let deferredInstallPrompt;
 
+/**
+ * DOM Element References dictionary for UI manipulation.
+ */
 const elements = {
   screens: document.querySelectorAll(".screen"),
   levelOptions: document.querySelectorAll(".level-option"),
@@ -465,6 +351,10 @@ const elements = {
   helpClose: document.querySelector("#help-close"),
 };
 
+/**
+ * Toggles dark/light visual theme and updates DOM classes & LocalStorage.
+ * @param {string} theme - "dark" or "light".
+ */
 function setTheme(theme) {
   const isDarkMode = theme === "dark";
   document.body.classList.toggle("dark-mode", isDarkMode);
@@ -474,6 +364,10 @@ function setTheme(theme) {
   localStorage.setItem(storageKeys.theme, theme);
 }
 
+/**
+ * Toggles Web Audio sound synthesis on or off.
+ * @param {boolean} enabled - Sound state boolean.
+ */
 function setSound(enabled) {
   appState.soundEnabled = enabled;
   elements.soundToggle.classList.toggle("is-muted", !enabled);
@@ -483,6 +377,10 @@ function setSound(enabled) {
   localStorage.setItem(storageKeys.sound, enabled ? "on" : "off");
 }
 
+/**
+ * Synthesizes audio feedback tones using browser Web Audio API oscillators.
+ * @param {string} kind - Audio event type ("start", "correct", "incorrect", "hurry", "complete").
+ */
 function playSound(kind) {
   const BrowserAudioContext = window.AudioContext || window.webkitAudioContext;
   if (!appState.soundEnabled || !BrowserAudioContext) return;
@@ -511,6 +409,11 @@ function playSound(kind) {
   });
 }
 
+/**
+ * Fisher-Yates array shuffling algorithm.
+ * @param {Array} items - Source array to shuffle.
+ * @returns {Array} Shuffled copy of array.
+ */
 function shuffle(items) {
   const copy = [...items];
   for (let index = copy.length - 1; index > 0; index -= 1) {
@@ -520,11 +423,90 @@ function shuffle(items) {
   return copy;
 }
 
+/**
+ * Displays specified screen section and scrolls to top.
+ * @param {string} screenId - Target screen section ID ("home", "quiz", "results").
+ */
 function changeScreen(screenId) {
   elements.screens.forEach((screen) => screen.classList.toggle("active", screen.id === screenId));
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
+/**
+ * Selects difficulty level and updates UI indicators.
+ * @param {string} level - Difficulty level string ("foundation", "explorer", "challenger").
+ */
+function selectLevel(level) {
+  appState.level = level;
+  elements.levelOptions.forEach((option) => {
+    const isSelected = option.dataset.level === level;
+    option.classList.toggle("selected", isSelected);
+    option.setAttribute("aria-checked", String(isSelected));
+  });
+  updateResumeButton();
+}
+
+/**
+ * Validates saved progress object from LocalStorage.
+ */
+function validProgress(progress) {
+  return (
+    progress &&
+    typeof progress === "object" &&
+    Array.isArray(progress.questions) &&
+    progress.questions.length > 0 &&
+    Number.isInteger(progress.currentIndex) &&
+    progress.currentIndex >= 0 &&
+    progress.currentIndex < progress.questions.length &&
+    typeof progress.level === "string"
+  );
+}
+
+/**
+ * Persists current active quiz progress to LocalStorage for session resuming.
+ */
+function saveProgress() {
+  writeStoredValue(storageKeys.progress, {
+    level: appState.level,
+    questions: appState.questions,
+    currentIndex: appState.currentIndex,
+    score: appState.score,
+    correctAnswers: appState.correctAnswers,
+    streak: appState.streak,
+    bestStreak: appState.bestStreak,
+    fastCorrectAnswers: appState.fastCorrectAnswers,
+    answered: appState.answered,
+    selectedAnswer: appState.selectedAnswer,
+    secondsLeft: appState.secondsLeft,
+  });
+  updateResumeButton();
+}
+
+/**
+ * Clears saved quiz progress from LocalStorage upon completion.
+ */
+function clearProgress() {
+  localStorage.removeItem(storageKeys.progress);
+  updateResumeButton();
+}
+
+/**
+ * Updates visibility and text of the "Resume Quiz" button on home screen.
+ */
+function updateResumeButton() {
+  const progress = readStoredValue(storageKeys.progress, null);
+  if (validProgress(progress)) {
+    elements.resumeButton.hidden = false;
+    elements.resumeDetail.textContent = `${progress.level.toUpperCase()} · Q${progress.currentIndex + 1}/${progress.questions.length}`;
+  } else {
+    elements.resumeButton.hidden = true;
+    elements.resumeDetail.textContent = "";
+  }
+}
+
+/**
+ * Renders question content into DOM.
+ */
 function renderQuestionContent() {
   const question = appState.questions[appState.currentIndex];
   const questionCount = appState.questions.length;
@@ -571,10 +553,8 @@ function renderQuestionContent() {
       btn.classList.remove("animate-in");
       btn.classList.remove("animate-out");
       btn.style.transitionDelay = `${idx * 70}ms`;
-      // ensure starting state
       btn.style.opacity = "0";
     });
-    // trigger reveal on next tick
     window.setTimeout(() => {
       optionButtons.forEach((btn, idx) => {
         setTimeout(() => {
@@ -592,6 +572,9 @@ function renderQuestionContent() {
   saveProgress();
 }
 
+/**
+ * Triggers card slide-out/slide-in transition and calls renderQuestionContent.
+ */
 function renderQuestion() {
   const card = elements.questionCard;
   if (!card) {
@@ -599,12 +582,10 @@ function renderQuestion() {
     return;
   }
 
-  // Play exit animation, update content, then play enter animation.
   card.classList.remove("animate-in");
   card.classList.add("animate-out");
   window.setTimeout(() => {
     renderQuestionContent();
-    // Force reflow to ensure animation plays
     // eslint-disable-next-line no-unused-expressions
     card.offsetWidth;
     card.classList.remove("animate-out");
@@ -612,9 +593,14 @@ function renderQuestion() {
     window.setTimeout(() => card.classList.remove("animate-in"), 320);
   }, 220);
 }
+
+/**
+ * Starts a fresh quiz round for the selected level.
+ */
 function startQuiz() {
   clearInterval(appState.timerId);
-  appState.questions = shuffle(quizBank[appState.level]).slice(0, 10);
+  const pool = quizBank[appState.level] && quizBank[appState.level].length > 0 ? quizBank[appState.level] : [];
+  appState.questions = shuffle(pool).slice(0, 10);
   appState.currentIndex = 0;
   appState.score = 0;
   appState.correctAnswers = 0;
@@ -629,6 +615,9 @@ function startQuiz() {
   renderQuestion();
 }
 
+/**
+ * Resumes a saved quiz session from LocalStorage.
+ */
 function resumeQuiz() {
   const progress = readStoredValue(storageKeys.progress, null);
   if (!validProgress(progress)) return;
@@ -640,59 +629,17 @@ function resumeQuiz() {
   renderQuestion();
 }
 
-function renderQuestion() {
-  const question = appState.questions[appState.currentIndex];
-  const questionCount = appState.questions.length;
-
-  elements.questionNumber.textContent = `Question ${String(appState.currentIndex + 1).padStart(2, "0")}`;
-  elements.questionTopic.textContent = question.topic;
-  elements.questionTitle.textContent = question.question;
-  elements.progressFill.style.width = `${((appState.currentIndex + 1) / questionCount) * 100}%`;
-  elements.hint.textContent = "Choose the answer that best fits.";
-  elements.feedback.className = "feedback";
-  elements.feedback.textContent = "";
-  elements.nextButton.disabled = true;
-  elements.nextButton.innerHTML = appState.currentIndex === questionCount - 1 ? 'See results <span aria-hidden="true">→</span>' : 'Next question <span aria-hidden="true">→</span>';
-
-  if (question.code) {
-    elements.codeBlock.classList.add("show");
-    elements.codeSnippet.textContent = question.code;
-  } else {
-    elements.codeBlock.classList.remove("show");
-    elements.codeSnippet.textContent = "";
-  }
-
-  elements.answerOptions.replaceChildren();
-  question.options.forEach((answer, index) => {
-    const option = document.createElement("button");
-    const key = document.createElement("span");
-    const text = document.createElement("span");
-    option.type = "button";
-    option.className = "answer-option";
-    option.dataset.answerIndex = index;
-    key.className = "answer-key";
-    key.textContent = labels[index];
-    text.className = "answer-text";
-    text.textContent = answer;
-    option.append(key, text);
-    option.addEventListener("click", () => selectAnswer(index));
-    elements.answerOptions.append(option);
-  });
-
-  updateTimer();
-  clearInterval(appState.timerId);
-  if (appState.answered) restoreAnsweredQuestion();
-  else appState.timerId = setInterval(tickTimer, 1000);
-  saveProgress();
-}
-
-
-
+/**
+ * Formats and renders remaining seconds on the countdown timer display.
+ */
 function updateTimer() {
   const seconds = String(Math.max(0, appState.secondsLeft)).padStart(2, "0");
   elements.timerValue.textContent = `00:${seconds}`;
 }
 
+/**
+ * Timer tick callback invoked every 1000ms during an active question.
+ */
 function tickTimer() {
   if (appState.answered) return;
   appState.secondsLeft -= 1;
@@ -706,12 +653,21 @@ function tickTimer() {
   if (appState.secondsLeft % 5 === 0) saveProgress();
 }
 
+/**
+ * User choice handler triggered on answer click or number key press.
+ * @param {number} selectedIndex - Option index (0-3).
+ */
 function selectAnswer(selectedIndex) {
   if (appState.answered) return;
   clearInterval(appState.timerId);
   handleAnswer(selectedIndex);
 }
 
+/**
+ * Colors answer buttons green for correct and red for incorrect choices.
+ * @param {number} selectedIndex - Selected option index.
+ * @returns {boolean} Whether selected answer was correct.
+ */
 function paintAnswerState(selectedIndex) {
   const question = appState.questions[appState.currentIndex];
   const isCorrect = selectedIndex === question.answer;
@@ -723,6 +679,9 @@ function paintAnswerState(selectedIndex) {
   return isCorrect;
 }
 
+/**
+ * Restores visual feedback for an already answered question.
+ */
 function restoreAnsweredQuestion() {
   const question = appState.questions[appState.currentIndex];
   const isCorrect = paintAnswerState(appState.selectedAnswer);
@@ -732,6 +691,10 @@ function restoreAnsweredQuestion() {
   elements.nextButton.disabled = false;
 }
 
+/**
+ * Evaluates answer correctness, updates score/streak state, and plays audio feedback.
+ * @param {number} selectedIndex - Selected option index or -1 for timeout.
+ */
 function handleAnswer(selectedIndex) {
   appState.answered = true;
   appState.selectedAnswer = selectedIndex;
@@ -761,6 +724,9 @@ function handleAnswer(selectedIndex) {
   elements.nextButton.focus();
 }
 
+/**
+ * Advances to the next question or finishes the quiz if on question 10.
+ */
 function nextQuestion() {
   if (!appState.answered) return;
   if (appState.currentIndex === appState.questions.length - 1) {
@@ -774,6 +740,9 @@ function nextQuestion() {
   renderQuestion();
 }
 
+/**
+ * Checks condition criteria for unlocking achievement badges.
+ */
 function unlockAchievements() {
   const newlyUnlocked = achievementDefinitions.filter((achievement) => (
     achievement.meets(appState.profile, appState) && !appState.profile.achievements.includes(achievement.id)
@@ -783,6 +752,9 @@ function unlockAchievements() {
   return newlyUnlocked;
 }
 
+/**
+ * Renders achievement chips on results screen.
+ */
 function renderAchievements(achievements) {
   elements.achievementSummary.hidden = achievements.length === 0;
   elements.achievementList.replaceChildren();
@@ -798,9 +770,12 @@ function renderAchievements(achievements) {
   });
 }
 
+/**
+ * Shows results screen with final score, statistics, and achievement badges.
+ */
 function showResults() {
   clearInterval(appState.timerId);
-  const response = scoreResponses[appState.correctAnswers];
+  const response = scoreResponses[appState.correctAnswers] || scoreResponses[0];
   appState.profile.completedQuizzes += 1;
   appState.profile.bestScore = Math.max(appState.profile.bestScore, appState.score);
   if (!appState.profile.completedLevels.includes(appState.level)) appState.profile.completedLevels.push(appState.level);
@@ -818,6 +793,9 @@ function showResults() {
   playSound("complete");
 }
 
+/**
+ * Opens or closes the shortcut guide overlay dialog.
+ */
 function setHelpOpen(isOpen) {
   elements.helpPanel.hidden = !isOpen;
   elements.helpToggle.setAttribute("aria-expanded", String(isOpen));
@@ -825,10 +803,16 @@ function setHelpOpen(isOpen) {
   else elements.helpToggle.focus();
 }
 
+/**
+ * Updates PWA install button state based on beforeinstallprompt event.
+ */
 function toggleInstallButton() {
   elements.installButton.hidden = !deferredInstallPrompt;
 }
 
+/**
+ * Registers PWA service worker and handles install prompt events.
+ */
 function registerPwa() {
   if ("serviceWorker" in navigator) {
     window.addEventListener("load", () => navigator.serviceWorker.register("./service-worker.js").catch(() => {}));
@@ -844,6 +828,9 @@ function registerPwa() {
   });
 }
 
+/**
+ * Keydown keyboard shortcut event listener.
+ */
 function handleKeyboard(event) {
   if (event.ctrlKey || event.metaKey || event.altKey || event.repeat) return;
   const key = event.key.toLowerCase();
@@ -887,6 +874,7 @@ function handleKeyboard(event) {
   }
 }
 
+// Bind DOM event listeners
 elements.levelOptions.forEach((option) => option.addEventListener("click", () => selectLevel(option.dataset.level)));
 elements.startButton.addEventListener("click", startQuiz);
 elements.resumeButton.addEventListener("click", resumeQuiz);
@@ -908,7 +896,11 @@ elements.playAgain.addEventListener("click", () => {
 });
 document.addEventListener("keydown", handleKeyboard);
 
-setTheme(localStorage.getItem(storageKeys.theme) || "light");
-setSound(appState.soundEnabled);
-updateResumeButton();
-registerPwa();
+// Initialization sequence
+(async function initApp() {
+  await loadQuizDatabase();
+  setTheme(localStorage.getItem(storageKeys.theme) || "light");
+  setSound(appState.soundEnabled);
+  updateResumeButton();
+  registerPwa();
+})();
