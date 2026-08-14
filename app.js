@@ -899,6 +899,7 @@ document.addEventListener("keydown", handleKeyboard);
 // Initialization sequence
 (async function initApp() {
   await loadQuizDatabase();
+  await authManager.init();
   setTheme(localStorage.getItem(storageKeys.theme) || "light");
   setSound(appState.soundEnabled);
   updateResumeButton();

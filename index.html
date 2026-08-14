@@ -92,6 +92,10 @@
           <button id="install-button" class="utility-button install-button" type="button" hidden>
             <span aria-hidden="true">↓</span><span>Install</span>
           </button>
+          <!-- Login / Profile Button -->
+          <button id="auth-btn" class="utility-button auth-button" type="button" title="Login or view profile">
+            🔐 Login
+          </button>
           <div class="header-status"><span></span> Ready to learn</div>
         </div>
       </header>
@@ -217,6 +221,8 @@
 
     <!-- Database fallback script (runs offline or on file://) -->
     <script src="quiz-database.js"></script>
+    <!-- Auth & Profile System -->
+    <script src="auth.js"></script>
     <!-- Application Logic -->
     <script src="app.js"></script>
   </body>
