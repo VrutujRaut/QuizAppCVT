@@ -126,6 +126,158 @@
       "options": ["Compilation", "Refactoring", "Decomposition", "Inheritance"],
       "answer": 2,
       "note": "Decomposition simplifies complex problems by dividing them into manageable tasks."
+    },
+    {
+      "id": 49,
+      "topic": "HTML forms",
+      "question": "Which element lets a user enter a single line of text?",
+      "options": ["<input>", "<table>", "<canvas>", "<audio>"],
+      "answer": 0,
+      "note": "An input element is used for many kinds of user-entered form values."
+    },
+    {
+      "id": 50,
+      "topic": "CSS basics",
+      "question": "What does the CSS margin property control?",
+      "options": ["Space outside an element", "Text colour", "The element's HTML", "The browser's URL"],
+      "answer": 0,
+      "note": "Margin creates space outside an element's border."
+    },
+    {
+      "id": 51,
+      "topic": "Programming logic",
+      "question": "What is the result of a condition that is false?",
+      "options": ["The condition is true", "The condition does not pass", "The program must crash", "The value becomes a string"],
+      "answer": 1,
+      "note": "A false condition means its guarded branch should not run."
+    },
+    {
+      "id": 52,
+      "topic": "HTML structure",
+      "question": "Which element contains the visible content of an HTML page?",
+      "options": ["<head>", "<body>", "<meta>", "<title>"],
+      "answer": 1,
+      "note": "The body element contains the content displayed in the browser window."
+    },
+    {
+      "id": 53,
+      "topic": "HTML links",
+      "question": "Which attribute tells an anchor where to navigate?",
+      "options": ["src", "href", "target-id", "route"],
+      "answer": 1,
+      "note": "The href attribute holds the destination URL for a link."
+    },
+    {
+      "id": 54,
+      "topic": "CSS selectors",
+      "question": "Which selector targets every paragraph element?",
+      "options": ["#p", ".p", "p", "*p"],
+      "answer": 2,
+      "note": "A type selector uses the element name, so p matches every paragraph."
+    },
+    {
+      "id": 55,
+      "topic": "CSS box model",
+      "question": "What does padding add?",
+      "options": ["Space inside the border", "Space outside the border", "A new HTML element", "A text shadow"],
+      "answer": 0,
+      "note": "Padding creates space between an element's content and its border."
+    },
+    {
+      "id": 56,
+      "topic": "JavaScript values",
+      "question": "Which value means a variable has not been assigned a value?",
+      "options": ["undefined", "empty", "void-value", "missing"],
+      "answer": 0,
+      "note": "JavaScript uses undefined for an unassigned variable or missing property."
+    },
+    {
+      "id": 57,
+      "topic": "JavaScript operators",
+      "question": "What does the + operator do when both operands are strings?",
+      "options": ["Divides them", "Joins them", "Deletes them", "Converts them to arrays"],
+      "answer": 1,
+      "note": "With strings, + performs concatenation and joins the text values."
+    },
+    {
+      "id": 58,
+      "topic": "Python basics",
+      "question": "Which symbol starts a comment in Python?",
+      "options": ["//", "#", "<!--", "/*"],
+      "answer": 1,
+      "note": "Python ignores text after # on the same line."
+    },
+    {
+      "id": 59,
+      "topic": "Python variables",
+      "question": "Which line assigns the number 7 to a variable named score?",
+      "options": ["score == 7", "score := 7?", "score = 7", "set score to 7"],
+      "answer": 2,
+      "note": "A single equals sign assigns a value in Python."
+    },
+    {
+      "id": 60,
+      "topic": "Data types",
+      "question": "Which data type stores true or false?",
+      "options": ["Boolean", "String", "Float", "Character"],
+      "answer": 0,
+      "note": "Boolean values represent one of two logical states: true or false."
+    },
+    {
+      "id": 61,
+      "topic": "Algorithms",
+      "question": "What is the first useful step when solving an unfamiliar problem?",
+      "options": ["Guess randomly", "Understand the inputs and desired output", "Delete the requirements", "Use the longest code possible"],
+      "answer": 1,
+      "note": "Clarifying inputs and outputs gives the solution a clear target."
+    },
+    {
+      "id": 62,
+      "topic": "Debugging",
+      "question": "What should you do after reproducing a bug?",
+      "options": ["Change unrelated code", "Isolate the smallest failing case", "Hide the error", "Remove all tests"],
+      "answer": 1,
+      "note": "A small reproducible case makes the cause easier to inspect and fix."
+    },
+    {
+      "id": 63,
+      "topic": "Accessibility",
+      "question": "Why should form inputs have labels?",
+      "options": ["They make files smaller", "They identify the input for all users", "They replace validation", "They disable keyboard use"],
+      "answer": 1,
+      "note": "Labels explain each field and help screen readers and touch users identify it."
+    },
+    {
+      "id": 64,
+      "topic": "Web basics",
+      "question": "What does a browser use HTML for?",
+      "options": ["Describing page structure", "Encrypting passwords", "Editing photographs", "Running database backups"],
+      "answer": 0,
+      "note": "HTML provides the semantic structure and content of a web page."
+    },
+    {
+      "id": 65,
+      "topic": "Web basics",
+      "question": "What is CSS mainly used for?",
+      "options": ["Styling and laying out pages", "Storing user passwords", "Creating network cables", "Replacing a browser"],
+      "answer": 0,
+      "note": "CSS controls presentation, including colours, spacing, typography, and layout."
+    },
+    {
+      "id": 66,
+      "topic": "Programming practice",
+      "question": "Why are meaningful variable names helpful?",
+      "options": ["They explain a value's purpose", "They guarantee faster code", "They remove all bugs", "They replace comments everywhere"],
+      "answer": 0,
+      "note": "Clear names help people understand and maintain code."
+    },
+    {
+      "id": 67,
+      "topic": "Security basics",
+      "question": "Which information should never be committed to a public repository?",
+      "options": ["A README", "A service-role API key", "A CSS class", "A public logo"],
+      "answer": 1,
+      "note": "Private keys can grant powerful access and must stay in protected server configuration."
     }
   ],
   "explorer": [
@@ -243,6 +395,159 @@
       "options": ["To test a small unit of code", "To test entire system", "To style CSS", "To deploy"],
       "answer": 0,
       "note": "Unit tests check individual functions or modules in isolation."
+    },
+    {
+      "id": 43,
+      "topic": "Accessibility",
+      "question": "Which HTML attribute gives an image a text alternative?",
+      "options": ["title", "alt", "label", "caption"],
+      "answer": 1,
+      "note": "The alt attribute describes an image for people who cannot see it or when it cannot load."
+    },
+    {
+      "id": 44,
+      "topic": "JavaScript objects",
+      "question": "What does Object.keys({ a: 1, b: 2 }) return?",
+      "code": "Object.keys({ a: 1, b: 2 })",
+      "options": ["[1, 2]", "[\"a\", \"b\"]", "{ a, b }", "2"],
+      "answer": 1,
+      "note": "Object.keys returns an array containing the object's own property names."
+    },
+    {
+      "id": 45,
+      "topic": "Web performance",
+      "question": "Which practice usually improves initial page loading speed?",
+      "options": ["Loading every image at full size", "Minifying assets and compressing images", "Adding unused libraries", "Duplicating CSS rules"],
+      "answer": 1,
+      "note": "Smaller compressed assets reduce the amount of data the browser must download."
+    },
+    {
+      "id": 68,
+      "topic": "JavaScript arrays",
+      "question": "Which method creates a new array by keeping items that pass a test?",
+      "options": ["filter()", "removeAll()", "keepOnly()", "selectArray()"],
+      "answer": 0,
+      "note": "filter returns a new array containing items whose callback returns true."
+    },
+    {
+      "id": 69,
+      "topic": "JavaScript arrays",
+      "question": "Which method transforms every item into a new value?",
+      "options": ["map()", "changeAll()", "forEachReturn()", "transformArrayOnly()"],
+      "answer": 0,
+      "note": "map calls a function for each item and returns the resulting array."
+    },
+    {
+      "id": 70,
+      "topic": "JavaScript functions",
+      "question": "What is a parameter?",
+      "options": ["A value accepted by a function", "A CSS colour", "A database table", "A browser window"],
+      "answer": 0,
+      "note": "Parameters are named inputs that a function can use when it runs."
+    },
+    {
+      "id": 71,
+      "topic": "JavaScript scope",
+      "question": "What is the benefit of block scope?",
+      "options": ["Variables stay limited to their block", "Every variable becomes global", "It disables functions", "It removes all types"],
+      "answer": 0,
+      "note": "Block scope reduces accidental name collisions and unintended access."
+    },
+    {
+      "id": 72,
+      "topic": "Python loops",
+      "question": "Which keyword exits a loop immediately in Python?",
+      "options": ["stop", "break", "exit-loop", "leave"],
+      "answer": 1,
+      "note": "break stops the nearest enclosing loop."
+    },
+    {
+      "id": 73,
+      "topic": "Python functions",
+      "question": "Which keyword defines a function in Python?",
+      "options": ["function", "def", "fn", "define"],
+      "answer": 1,
+      "note": "Python function definitions begin with the def keyword."
+    },
+    {
+      "id": 74,
+      "topic": "CSS layout",
+      "question": "Which layout system is designed for one-dimensional rows or columns?",
+      "options": ["Flexbox", "Bitmap", "Float-only", "Canvas"],
+      "answer": 0,
+      "note": "Flexbox is designed to arrange items along one main axis."
+    },
+    {
+      "id": 75,
+      "topic": "CSS responsive design",
+      "question": "What does a media query allow CSS to do?",
+      "options": ["Apply styles based on device conditions", "Store a password", "Create a database", "Compile JavaScript"],
+      "answer": 0,
+      "note": "Media queries adapt styles for conditions such as viewport width."
+    },
+    {
+      "id": 76,
+      "topic": "HTTP methods",
+      "question": "Which HTTP method is commonly used to retrieve data?",
+      "options": ["GET", "PUSH", "READONLY", "FETCH-DATA"],
+      "answer": 0,
+      "note": "GET requests a representation of a resource without normally changing it."
+    },
+    {
+      "id": 77,
+      "topic": "HTTP methods",
+      "question": "Which HTTP status code means a request succeeded?",
+      "options": ["200", "301", "404", "500"],
+      "answer": 0,
+      "note": "The 200 status code indicates a successful request."
+    },
+    {
+      "id": 78,
+      "topic": "JSON",
+      "question": "Which JSON value represents a list?",
+      "options": ["{ }", "[ ]", "( )", "< >"],
+      "answer": 1,
+      "note": "Square brackets contain JSON arrays, which represent ordered lists."
+    },
+    {
+      "id": 79,
+      "topic": "Testing",
+      "question": "What is a regression test designed to catch?",
+      "options": ["A feature that worked before becoming broken", "A faster internet connection", "A new colour", "A missing keyboard"],
+      "answer": 0,
+      "note": "Regression tests help ensure new changes do not break existing behaviour."
+    },
+    {
+      "id": 80,
+      "topic": "Git basics",
+      "question": "What is a commit?",
+      "options": ["A saved snapshot of tracked changes", "A browser cookie", "A CSS selector", "A password reset"],
+      "answer": 0,
+      "note": "A Git commit records a snapshot and message for a set of changes."
+    },
+    {
+      "id": 81,
+      "topic": "Problem solving",
+      "question": "Why split a large function into smaller functions?",
+      "options": ["To improve clarity and testing", "To hide all errors", "To make variables global", "To avoid naming code"],
+      "answer": 0,
+      "note": "Small focused functions are easier to read, reuse, and test."
+    },
+    {
+      "id": 82,
+      "topic": "Browser APIs",
+      "question": "What does localStorage store?",
+      "options": ["Small string values in the browser", "Server passwords securely", "HTML on every website", "A physical hard drive"],
+      "answer": 0,
+      "note": "localStorage stores string key/value data for a site on the current browser."
+    },
+    {
+      "id": 83,
+      "topic": "Accessibility",
+      "question": "Why should interactive controls be usable with a keyboard?",
+      "options": ["It supports users who cannot use a mouse", "It makes images sharper", "It prevents all attacks", "It removes the need for labels"],
+      "answer": 0,
+      "note": "Keyboard access is essential for many users and improves efficient navigation."
     }
   ],
   "challenger": [
@@ -360,6 +665,166 @@
       "options": ["Quick sort", "Merge sort", "Bubble sort", "Heap sort"],
       "answer": 2,
       "note": "Bubble sort repeatedly steps through the list and swaps adjacent items."
+    },
+    {
+      "id": 46,
+      "topic": "Web security",
+      "question": "What is the safest way to insert user text into a page?",
+      "options": ["Set innerHTML directly", "Use textContent", "Build a script tag", "Use eval()"],
+      "answer": 1,
+      "note": "textContent treats the value as text, which avoids interpreting user input as HTML."
+    },
+    {
+      "id": 47,
+      "topic": "JavaScript async",
+      "question": "What does await do inside an async function?",
+      "options": ["Stops the browser forever", "Pauses that function until a promise settles", "Converts a number to text", "Creates a new thread"],
+      "answer": 1,
+      "note": "await pauses the async function while JavaScript continues handling other work."
+    },
+    {
+      "id": 48,
+      "topic": "HTTP security",
+      "question": "Why should a login page use HTTPS?",
+      "options": ["It makes passwords longer", "It encrypts data in transit", "It removes the need for passwords", "It guarantees a bug-free app"],
+      "answer": 1,
+      "note": "HTTPS protects data traveling between the browser and server from casual interception."
+    },
+    {
+      "id": 84,
+      "topic": "Algorithms",
+      "question": "What is the usual time complexity of binary search on a sorted array?",
+      "options": ["O(1)", "O(log n)", "O(n)", "O(n²)"],
+      "answer": 1,
+      "note": "Binary search halves the remaining range each time, giving logarithmic time."
+    },
+    {
+      "id": 85,
+      "topic": "Algorithms",
+      "question": "What does a stack use for removal order?",
+      "options": ["First in, first out", "Last in, first out", "Random order", "Alphabetical order"],
+      "answer": 1,
+      "note": "A stack is LIFO: the most recently added item is removed first."
+    },
+    {
+      "id": 86,
+      "topic": "Algorithms",
+      "question": "What does a queue use for removal order?",
+      "options": ["Last in, first out", "First in, first out", "Largest first", "Shortest first"],
+      "answer": 1,
+      "note": "A queue is FIFO: the earliest added item is removed first."
+    },
+    {
+      "id": 87,
+      "topic": "JavaScript closures",
+      "question": "What allows a function to remember variables from its outer scope?",
+      "options": ["A closure", "A stylesheet", "A constructor tag", "A network packet"],
+      "answer": 0,
+      "note": "A closure preserves access to its lexical environment after the outer function returns."
+    },
+    {
+      "id": 88,
+      "topic": "JavaScript promises",
+      "question": "Which method handles a rejected promise?",
+      "options": ["catch()", "rejectNow()", "failure()", "exceptPromise()"],
+      "answer": 0,
+      "note": "catch registers a handler for a rejected promise in a chain."
+    },
+    {
+      "id": 89,
+      "topic": "JavaScript modules",
+      "question": "What is the purpose of an export?",
+      "options": ["Make a module value available to import", "Encrypt a variable", "Delete a function", "Start a server"],
+      "answer": 0,
+      "note": "Exports define which module values other modules may import."
+    },
+    {
+      "id": 90,
+      "topic": "Web security",
+      "question": "What is the main risk of inserting untrusted HTML with innerHTML?",
+      "options": ["Cross-site scripting", "A slower keyboard", "A missing favicon", "A smaller viewport"],
+      "answer": 0,
+      "note": "Untrusted HTML can execute attacker-controlled script unless it is safely handled."
+    },
+    {
+      "id": 91,
+      "topic": "Web security",
+      "question": "What does a Content Security Policy help restrict?",
+      "options": ["Which sources the browser may load", "How quickly a CPU runs", "The user's screen size", "The length of a password"],
+      "answer": 0,
+      "note": "CSP can limit scripts, connections, images, and other content sources."
+    },
+    {
+      "id": 92,
+      "topic": "Authentication",
+      "question": "Why should authorization be checked on the server?",
+      "options": ["The browser can be modified by its user", "Browsers cannot display buttons", "Servers cannot read tokens", "It makes CSS load faster"],
+      "answer": 0,
+      "note": "Client-side checks can be bypassed, so protected actions require backend enforcement."
+    },
+    {
+      "id": 93,
+      "topic": "Databases",
+      "question": "What does a unique identifier do for a record?",
+      "options": ["Distinguishes it from other records", "Encrypts every field", "Sorts all records automatically", "Deletes duplicates by itself"],
+      "answer": 0,
+      "note": "A unique identifier lets the system refer to one specific record reliably."
+    },
+    {
+      "id": 94,
+      "topic": "APIs",
+      "question": "What is an API response status of 401 commonly associated with?",
+      "options": ["Missing or invalid authentication", "Successful creation", "A missing page only", "A server restart"],
+      "answer": 0,
+      "note": "401 indicates the request lacks valid authentication credentials."
+    },
+    {
+      "id": 95,
+      "topic": "Data structures",
+      "question": "What is a useful property of a Set in JavaScript?",
+      "options": ["It stores unique values", "It only stores strings", "It sorts every object", "It always has four items"],
+      "answer": 0,
+      "note": "A Set keeps each value at most once, making it useful for deduplication."
+    },
+    {
+      "id": 96,
+      "topic": "Algorithms",
+      "question": "What does memoization improve by caching previous results?",
+      "options": ["Repeated calculations", "HTML semantics", "Password length", "Screen brightness"],
+      "answer": 0,
+      "note": "Memoization avoids recomputing the same inputs when a result is reusable."
+    },
+    {
+      "id": 97,
+      "topic": "Software design",
+      "question": "What does separation of concerns mean?",
+      "options": ["Keeping different responsibilities in focused parts", "Putting all code in one function", "Removing all documentation", "Using one variable name everywhere"],
+      "answer": 0,
+      "note": "Separating responsibilities makes code easier to understand, test, and change."
+    },
+    {
+      "id": 98,
+      "topic": "Testing",
+      "question": "What does an assertion check in a test?",
+      "options": ["That an expected condition is true", "That a file is colourful", "That a user is online", "That code has no comments"],
+      "answer": 0,
+      "note": "Assertions compare actual behaviour with the behaviour the test expects."
+    },
+    {
+      "id": 99,
+      "topic": "Performance",
+      "question": "What is a common benefit of lazy loading?",
+      "options": ["Deferring work until it is needed", "Running every task twice", "Disabling caching", "Making every image larger"],
+      "answer": 0,
+      "note": "Lazy loading can reduce initial work by waiting to load non-critical resources."
+    },
+    {
+      "id": 100,
+      "topic": "Code quality",
+      "question": "Why should a code change include a focused test when practical?",
+      "options": ["It documents and protects the intended behaviour", "It guarantees no future bugs", "It removes the need for review", "It makes the code private"],
+      "answer": 0,
+      "note": "A focused test records expected behaviour and helps catch regressions later."
     }
   ]
 }

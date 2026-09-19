@@ -32,18 +32,34 @@ The browser also saves theme and sound preferences, unlocked achievements, best 
 
 Use `Tab` and `Shift + Tab` to move through controls, `Enter` or `Space` to activate a focused button, `1`–`4` to answer, `N` or `Right Arrow` for the next question, `R` to restart from results, `M` for sound, `D` for dark mode, and `H` to open the controller guide. `Esc` closes the guide.
 
-## Edit quiz database & human comments
+## Edit the quiz database
 
-Questions live in separate external database files with human comments documenting the structure:
+Questions live in readable, non-SQL files with human documentation:
 
-- **`quiz-database.csv`**: Primary CSV database file containing all questions, choices, code snippets, notes, and topics.
-  - `#` header comments explain the columns (`id,level,topic,question,code,options,answer,note`).
-  - `options` are pipe-separated (e.g. `const|let|fixed|value`).
-  - `answer` is a 0-based index (`0` = A, `1` = B, `2` = C, `3` = D).
-- **`quiz-database.json`**: Structured JSON database file containing the question records with schema instructions.
-- **`quiz-database.js`**: Fallback database script guaranteeing offline and `file://` URL browser compatibility.
+- **`quiz-database.json`**: Canonical database. Edit the question arrays under `foundation`, `explorer`, or `challenger`. JSON handles choices, notes, and optional code blocks without custom delimiters.
+- **`quiz-database.csv`**: Portable fallback/export with `#` comments describing each column. Its `options` column uses pipe-separated values, and `answer` is a 0-based index (`0` = A through `3` = D).
+- **`quiz-database.js`**: Embedded CSV copy used when the app is opened directly with a `file://` URL, where browsers may block local file requests.
 
-To add or modify questions, simply edit `quiz-database.csv` or `quiz-database.json`. The app dynamically parses and loads the database on startup.
+The app tries JSON first, then CSV, then the embedded copy. This keeps the data easy to inspect and edit while preserving offline support.
+
+## Legal and error pages
+
+The first visit shows a terms acknowledgement popup. The full project-specific pages are [terms.html](terms.html) and [privacy.html](privacy.html); review them with the school or project administrator before production use. [404.html](404.html) provides the branded fallback for unknown routes on static hosts.
+
+## Supabase social login
+
+The app includes a dependency-free Supabase Auth adapter in `auth.js`. It supports Google and Microsoft sign-in only. To connect it:
+
+1. Copy the Project URL and public anon key from Supabase **Project Settings → API** into `supabase-config.js`.
+2. In Supabase **Authentication → Providers**, enable Google and/or Azure (Microsoft).
+3. Add the deployed site URL under **Authentication → URL Configuration** and add local development URLs only while testing.
+4. Configure Auth rate limits and attack protection in Supabase.
+
+Only the public publishable/anon key belongs in `supabase-config.js`. Never put a service-role key, database password, or private API key in frontend code. The browser login is not a security boundary: Supabase Auth and Row Level Security must enforce access on the backend. See `SECURITY.md` for the threat model and deployment checklist.
+
+### Enable Google or Microsoft sign-in
+
+The login dialog includes both providers. In Supabase, open **Authentication → Providers**, enable **Google** or **Azure (Microsoft)**, and paste the provider client ID and secret there. In the provider's own developer console, add the callback URL shown by Supabase as an authorized redirect URI. Also add your local and production app URLs under **Authentication → URL Configuration**. Google requires a web OAuth client; Microsoft requires an Entra ID app registration.
 
 ## Sound and theme controls
 

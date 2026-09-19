@@ -6,9 +6,10 @@
  * 
  * CORE MODULE ARCHITECTURE:
  * 1. Database Parsing & Loading:
- *    - `parseCSVQuizDatabase(csvText)`: Parses CSV formatted quiz database.
- *    - `loadQuizDatabase()`: Fetches `quiz-database.csv` asynchronously or falls
- *      back to `window.QUIZ_DATABASE.rawCSV` for offline / file:// protocol.
+ *    - `parseJSONQuizDatabase(jsonText)`: Reads the structured JSON database.
+ *    - `parseCSVQuizDatabase(csvText)`: Reads the portable CSV fallback.
+ *    - `loadQuizDatabase()`: Tries JSON first, then falls back to embedded CSV
+ *      for offline / file:// protocol support.
  * 2. State & Storage Management:
  *    - `appState`: Central reactive state store for user score, timer, and current level.
  *    - `localStorage`: Remembers user achievements, best score, sound, and dark theme.
@@ -22,7 +23,7 @@
  */
 
 /**
- * Dynamic quiz bank data structure populated from CSV database.
+ * Dynamic quiz bank data structure populated from the JSON database.
  * Formatted as: { foundation: [...], explorer: [...], challenger: [...] }
  */
 let quizBank = {
@@ -252,16 +253,52 @@ function parseCSVQuizDatabase(csvText) {
 }
 
 /**
- * Asynchronously loads quiz questions from `quiz-database.csv` (or `quiz-database.json`).
- * Falls back to embedded `window.QUIZ_DATABASE.rawCSV` if opened directly over `file://`.
+ * Converts the structured JSON database into the same shape used by the quiz.
+ *
+ * JSON is the canonical source because arrays and optional code blocks are
+ * represented naturally. Keeping this small adapter here means the rest of
+ * the quiz never needs to know which file format supplied the questions.
+ * @param {string} jsonText - Content of quiz-database.json.
+ * @returns {object} Parsed database object grouped by difficulty level.
+ */
+function parseJSONQuizDatabase(jsonText) {
+  const bank = { foundation: [], explorer: [], challenger: [] };
+  if (!jsonText || typeof jsonText !== "string") return bank;
+
+  try {
+    const database = JSON.parse(jsonText);
+    Object.keys(bank).forEach((level) => {
+      if (!Array.isArray(database[level])) return;
+      bank[level] = database[level].filter((item) => (
+        item && typeof item.question === "string" && Array.isArray(item.options) && item.options.length === 4
+      )).map((item) => ({
+        topic: String(item.topic || "General programming"),
+        question: item.question,
+        options: item.options.map(String),
+        answer: Number.isInteger(item.answer) ? item.answer : 0,
+        note: String(item.note || "Review the concept and try again."),
+        ...(item.code ? { code: String(item.code) } : {}),
+      }));
+    });
+  } catch {
+    // A malformed edit should not stop the app from trying its CSV fallback.
+  }
+
+  return bank;
+}
+
+/**
+ * Asynchronously loads quiz questions from the canonical JSON database.
+ * Falls back to CSV when JSON is unavailable, then to the embedded CSV bundle
+ * when the page is opened directly over `file://`.
  */
 async function loadQuizDatabase() {
   try {
-    // Attempt HTTP fetch of quiz-database.csv
-    const response = await fetch("./quiz-database.csv");
+    // JSON keeps nested choices and optional code snippets easy for humans to edit.
+    const response = await fetch("./quiz-database.json");
     if (response.ok) {
-      const csvText = await response.text();
-      const parsedBank = parseCSVQuizDatabase(csvText);
+      const jsonText = await response.text();
+      const parsedBank = parseJSONQuizDatabase(jsonText);
       if (parsedBank.foundation.length > 0) {
         quizBank = parsedBank;
         return;
@@ -271,7 +308,21 @@ async function loadQuizDatabase() {
     // Ignore fetch errors (e.g. file:// protocol restriction) and proceed to fallback
   }
 
-  // Fallback: Read raw CSV from global offline script (quiz-database.js)
+  // CSV remains useful as a simple import/export format and a resilient fallback.
+  try {
+    const response = await fetch("./quiz-database.csv");
+    if (response.ok) {
+      const parsedBank = parseCSVQuizDatabase(await response.text());
+      if (parsedBank.foundation.length > 0) {
+        quizBank = parsedBank;
+        return;
+      }
+    }
+  } catch {
+    // Direct file opens may block fetch; use the bundled copy below.
+  }
+
+  // Final fallback: read the embedded CSV from quiz-database.js.
   if (window.QUIZ_DATABASE && window.QUIZ_DATABASE.rawCSV) {
     quizBank = parseCSVQuizDatabase(window.QUIZ_DATABASE.rawCSV);
   }
@@ -899,7 +950,6 @@ document.addEventListener("keydown", handleKeyboard);
 // Initialization sequence
 (async function initApp() {
   await loadQuizDatabase();
-  await authManager.init();
   setTheme(localStorage.getItem(storageKeys.theme) || "light");
   setSound(appState.soundEnabled);
   updateResumeButton();

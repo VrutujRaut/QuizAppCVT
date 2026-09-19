@@ -6,8 +6,8 @@
   ==============================================================================
   
   DOCUMENTATION & HUMAN COMMENTS:
-  - Meta Content Security Policy (CSP): Configured with `connect-src 'self'` to 
-    allow fetching local `quiz-database.csv` and `quiz-database.json` files.
+  - Meta Content Security Policy (CSP): Configured with `connect-src 'self'` to
+    allow fetching the local JSON database and its CSV fallback.
   - Structure:
     1. Header (.site-header): Branding, sound synthesizer toggle, theme switcher,
        PWA install button, and live status indicator.
@@ -92,10 +92,7 @@
           <button id="install-button" class="utility-button install-button" type="button" hidden>
             <span aria-hidden="true">↓</span><span>Install</span>
           </button>
-          <!-- Login / Profile Button -->
-          <button id="auth-btn" class="utility-button auth-button" type="button" title="Login or view profile">
-            🔐 Login
-          </button>
+          <button id="auth-button" class="utility-button auth-button" type="button">Sign up / Log in</button>
           <div class="header-status"><span></span> Ready to learn</div>
         </div>
       </header>
@@ -151,7 +148,7 @@
           <button id="resume-quiz" class="resume-button" type="button" hidden>
             <span>Resume saved challenge</span><strong id="resume-detail"></strong>
           </button>
-          <p class="panel-note">No sign-up. Just curiosity.</p>
+          <p class="panel-note">Optional sign-in. Always room to grow.</p>
         </div>
       </section>
 
@@ -200,6 +197,36 @@
       </section>
     </main>
 
+    <!-- Authentication dialog. Passwords are handled only by Google or Microsoft. -->
+    <section id="auth-modal" class="auth-modal" hidden aria-labelledby="auth-title" role="dialog" aria-modal="true">
+      <div class="auth-card">
+        <button id="auth-close" class="auth-close" type="button" aria-label="Close sign in dialog">×</button>
+        <p class="eyebrow">CodeQuest account</p>
+        <h2 id="auth-title">Welcome back</h2>
+        <p id="auth-message" class="auth-message" aria-live="polite"></p>
+        <div class="auth-oauth" aria-label="Social sign in options">
+          <button id="auth-google" class="oauth-button" type="button"><span aria-hidden="true">G</span> Continue with Google</button>
+          <button id="auth-microsoft" class="oauth-button" type="button"><span aria-hidden="true">⊞</span> Continue with Microsoft</button>
+        </div>
+        <p class="auth-provider-note">Use your school or personal Google/Microsoft account. Your password stays with that provider.</p>
+      </div>
+    </section>
+
+    <!-- First-visit terms notice; the full privacy policy lives on its own page. -->
+    <section id="terms-modal" class="legal-modal" hidden aria-labelledby="terms-title" role="dialog" aria-modal="true">
+      <div class="legal-card">
+        <button id="terms-close" class="auth-close" type="button" aria-label="Close terms notice">×</button>
+        <p class="eyebrow">Before you begin</p>
+        <h2 id="terms-title">A fair, friendly challenge</h2>
+        <p>CodeQuest is a learning quiz for Chinmaya Vidyalaya Tarapur. Please use it respectfully, and remember that local scores are for practice—not official grades.</p>
+        <p>By continuing, you agree to our <button id="terms-open-page" class="inline-link" type="button">Terms &amp; Conditions</button> and acknowledge the <a href="privacy.html">Privacy Policy</a>.</p>
+        <div class="legal-actions">
+          <button id="terms-decline" class="secondary-button" type="button">Not now</button>
+          <button id="terms-accept" class="primary-button" type="button">I understand <span aria-hidden="true">→</span></button>
+        </div>
+      </div>
+    </section>
+
     <!-- Accessible Floating Keyboard Controller Guide -->
     <aside class="controller-guide" aria-label="Keyboard controls">
       <button id="help-toggle" class="help-toggle" type="button" aria-expanded="false" aria-controls="help-panel">
@@ -217,12 +244,13 @@
       </section>
     </aside>
 
-    <footer>CODEQUEST · LEARN BY DOING</footer>
+    <footer><span>CODEQUEST · LEARN BY DOING</span><span class="footer-links"><button id="terms-link" type="button">Terms</button><a href="privacy.html">Privacy</a></span></footer>
 
     <!-- Database fallback script (runs offline or on file://) -->
     <script src="quiz-database.js"></script>
-    <!-- Auth & Profile System -->
+    <script src="supabase-config.js"></script>
     <script src="auth.js"></script>
+    <script src="legal.js"></script>
     <!-- Application Logic -->
     <script src="app.js"></script>
   </body>
